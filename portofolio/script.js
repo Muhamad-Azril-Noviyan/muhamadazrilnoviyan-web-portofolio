@@ -1,0 +1,855 @@
+/* ==========================================================================
+   Muhamad Azril Noviyan — Portfolio Interactivity (Pure Vanilla JS)
+   Default Language: EN | Toggle: EN / ID (no reload)
+   Default Theme: Light | Toggle: Light / Dark (persisted in localStorage)
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const EMAIL = "m.azril.noviyan@gmail.com";
+
+  /* ------------------------------------------------------------------------
+     1. Bilingual UI Translations (100% Verified Data)
+     ------------------------------------------------------------------------ */
+  const i18n = {
+    en: {
+      page_title: "Muhamad Azril Noviyan — Data Analyst Portfolio",
+      skip_link: "Skip to main content",
+      nav_about: "About",
+      nav_education: "Education",
+      nav_experience: "Experience",
+      nav_skills: "Skills",
+      nav_projects: "Projects",
+      nav_certifications: "Certifications",
+      nav_contact: "Contact",
+
+      hero_role: "Data Analyst",
+      hero_tagline: "Bridging operational processes & business decisions with data",
+      hl_exp: "Years Ops Data",
+      hl_sku: "SKUs Managed",
+      hl_acc: "Reporting Accuracy",
+      hl_proj: "Featured Projects",
+      hl_cert: "Certifications",
+      hero_cta_projects: "View Projects",
+      hero_cta_contact: "Contact Me",
+
+      about_kicker: "Profile",
+      about_title: "About Me",
+      about_bio:
+        "Final-year Industrial Engineering student at Universitas Banten Jaya with 2+ years of practical experience in operational administration, inventory control (5,000+ SKUs), and daily transaction reporting at 99% accuracy. Focused on Data Cleaning, Exploratory Data Analysis (EDA), Root Cause Analysis (5 Whys), interactive dashboarding, and workflow automation using Microsoft Excel, Google Sheets, SQL (PostgreSQL), AppSheet, Google Apps Script, and Gemini Opal.",
+      about_mission_label: "Career Focus",
+      about_mission:
+        "Transforming manual operational logs and unstructured records into clean, automated data systems that support measurable business decisions.",
+      meta_location_label: "Location",
+      meta_location_val: "Kota Serang, Banten (Open to Jabodetabek)",
+      meta_role_label: "Current Role",
+      meta_role_val: "Administration Officer · PT Mulya Plastik Serang",
+      meta_target_label: "Target Opportunities",
+      meta_target_val: "Data Analyst / Junior / Intern (Retail, Operations, E-Commerce, Supply Chain)",
+
+      edu_kicker: "Academic Background",
+      edu_title: "Education",
+      edu_degree: "Bachelor of Science (S1) in Industrial Engineering — Evening Class (Final Year)",
+      edu_period: "2024 – Expected 2027",
+      edu_focus: "Focus areas: Data Analytics, Operational Efficiency, and Quality Control & Assurance.",
+      cw_1: "Data Analytics",
+      cw_2: "Quality Control & Assurance",
+      cw_3: "Logistics & Supply Chain Management",
+      cw_4: "Work System Design",
+
+      exp_kicker: "Career Journey",
+      exp_title: "Experiences",
+      exp1_role: "Administration Officer",
+      exp1_type: "Full-time · Serang, Banten",
+      exp1_period: "Dec 2024 – Present",
+      exp1_b1:
+        "Verified and reconciled 150+ daily sales notes and transaction reports against physical records, maintaining 99% operational and financial reporting accuracy.",
+      exp1_b2:
+        "Maintained ERP master data for 100+ new SKUs and streamlined product return workflows, cutting turnaround time from 7 days to 24 hours (~86% faster).",
+      exp1_b3:
+        "Built AppSheet apps and 1-to-Many Google Sheets relational databases (5,000+ SKU stock opname, cashier shift reports, supplier invoices, payroll slips) alongside Google Apps Script webhook logging for non-cash payments.",
+      exp2_role: "Warehouse Staff & Operational Optimization",
+      exp2_type: "Full-time · Serang, Banten",
+      exp2_period: "Aug 2024 – Dec 2024",
+      exp2_b1:
+        "Managed and audited physical inventory accuracy across 5,000+ SKUs using periodic cycle counts and FIFO tracking to minimize stock variance.",
+      exp2_b2:
+        "Reorganized warehouse storage layout based on SKU movement frequency, improving order picking speed by 30%.",
+      exp2_b3:
+        "Conducted incoming Quality Control (QC) inspections to verify physical goods against shipping documents and factory standards.",
+
+      skills_kicker: "Capabilities",
+      skills_title: "Core Skills",
+      skills_sub: "Grouped by discipline — focused on real project application rather than arbitrary percentages.",
+      sk1_title: "Data & Analytics",
+      sk2_title: "AI & Automation",
+      sk3_title: "Tools & Platforms",
+      sk4_title: "Soft Skills & Languages",
+      sk_cleaning: "Data Cleaning & QA",
+      sk_stats: "Descriptive Statistics",
+      sk_rel: "Relational Schema (1-to-Many)",
+      sk_nocode: "No-Code / Low-Code Workflows",
+      sk_recon: "Automated Reconciliation",
+      sk_erp: "ERP Systems",
+      ss_1: "Structured Problem Solving",
+      ss_2: "Critical Thinking",
+      ss_3: "Attention to Detail",
+      ss_4: "Stakeholder Communication",
+      ss_5: "Cross-Functional Collaboration",
+      lang_id: "Bahasa Indonesia (Native)",
+      lang_en: "English (Working / Technical)",
+
+      proj_kicker: "Portfolio Evidence",
+      proj_title: "Featured Projects",
+      proj_sub: "Real case studies and operational builds. Dummy or sample datasets are clearly labeled to respect confidentiality.",
+      filter_all: "All (4)",
+      filter_excel: "Excel",
+      filter_sql: "SQL",
+      filter_auto: "AI & Automation",
+
+      cert_kicker: "Credentials",
+      cert_title: "Certifications & Training",
+      cert1_date: "2025 – Present",
+      cert1_desc: "Intensive training in End-to-End Data Analytics, problem framing, Excel data auditing, Root Cause Analysis, and PostgreSQL.",
+      cert2_date: "Feb 2025",
+      cert2_desc: "Competency assessment covering data cleaning, lookup/aggregation functions, Pivot Tables, dashboards, and descriptive statistics.",
+      cert3_date: "Aug 2026",
+      cert3_sup: "Google.org & ADB",
+      cert3_desc: "Google AI Products program (1–6 Aug 2026 · 10 hours · Issued 9 Aug 2026) culminating in the Gemini Opal AI reconciliation project.",
+
+      contact_kicker: "Get In Touch",
+      contact_title: "Let’s Talk Data & Operations",
+      contact_desc:
+        "Open to Data Analyst roles, internships, and collaborative case studies across retail, e-commerce, operations, and supply chain. Reach out directly via email, LinkedIn, or GitHub.",
+      btn_copy_email: "Copy Email",
+      btn_send_email: "Send Email",
+      btn_case_study: "View Case Study",
+      btn_live_demo: "Open Live Demo",
+      btn_close: "Close",
+
+      modal_problem: "Problem & Context",
+      modal_solution: "Solution Built",
+      modal_impact: "Verified Results & Impact",
+      modal_tech: "Tech Stack & Tools",
+
+      toast_copied: "Email copied to clipboard",
+      toast_copy_fail: "Select the email manually to copy",
+      footer_rights: "Built with pure HTML, CSS & Vanilla JS.",
+      footer_privacy: "Sample & dummy datasets are used where required to comply with NDA and privacy standards."
+    },
+
+    id: {
+      page_title: "Muhamad Azril Noviyan — Portofolio Data Analyst",
+      skip_link: "Loncat ke konten utama",
+      nav_about: "Tentang",
+      nav_education: "Pendidikan",
+      nav_experience: "Pengalaman",
+      nav_skills: "Keahlian",
+      nav_projects: "Proyek",
+      nav_certifications: "Sertifikasi",
+      nav_contact: "Kontak",
+
+      hero_role: "Data Analyst",
+      hero_tagline: "Menghubungkan proses operasional & keputusan bisnis dengan data",
+      hl_exp: "Tahun Data Ops",
+      hl_sku: "SKU Dikelola",
+      hl_acc: "Akurasi Laporan",
+      hl_proj: "Proyek Utama",
+      hl_cert: "Sertifikasi",
+      hero_cta_projects: "Lihat Proyek",
+      hero_cta_contact: "Hubungi Saya",
+
+      about_kicker: "Profil",
+      about_title: "Tentang Saya",
+      about_bio:
+        "Mahasiswa semester akhir S1 Teknik Industri di Universitas Banten Jaya dengan pengalaman praktis 2+ tahun di bidang administrasi operasional, kontrol inventaris (5.000+ SKU), dan pelaporan transaksi harian berakurasi 99%. Berfokus pada Data Cleaning, Exploratory Data Analysis (EDA), Root Cause Analysis (5 Whys), dashboard interaktif, dan otomasi alur data menggunakan Microsoft Excel, Google Sheets, SQL (PostgreSQL), AppSheet, Google Apps Script, dan Gemini Opal.",
+      about_mission_label: "Fokus Karier",
+      about_mission:
+        "Mengubah log operasional manual dan catatan tidak terstruktur menjadi sistem data yang bersih, otomatis, dan siap mendukung keputusan bisnis yang terukur.",
+      meta_location_label: "Domisili",
+      meta_location_val: "Kota Serang, Banten (Terbuka ke Jabodetabek)",
+      meta_role_label: "Peran Saat Ini",
+      meta_role_val: "Administration Officer · PT Mulya Plastik Serang",
+      meta_target_label: "Peluang yang Dituju",
+      meta_target_val: "Data Analyst / Junior / Magang (Retail, Operasional, E-Commerce, Supply Chain)",
+
+      edu_kicker: "Latar Belakang Akademik",
+      edu_title: "Pendidikan",
+      edu_degree: "S1 Teknik Industri — Kelas Malam (Semester Akhir)",
+      edu_period: "2024 – Estimasi 2027",
+      edu_focus: "Fokus studi: Data Analitik, Efisiensi Operasional, serta Pengendalian & Penjaminan Mutu.",
+      cw_1: "Data Analitik",
+      cw_2: "Pengendalian & Penjaminan Mutu",
+      cw_3: "Manajemen Logistik & Rantai Pasok",
+      cw_4: "Perancangan Sistem Kerja",
+
+      exp_kicker: "Perjalanan Karier",
+      exp_title: "Pengalaman Kerja",
+      exp1_role: "Administration Officer",
+      exp1_type: "Purnawaktu · Serang, Banten",
+      exp1_period: "Des 2024 – Sekarang",
+      exp1_b1:
+        "Memverifikasi dan merekonsiliasi 150+ sales note serta laporan transaksi harian terhadap dokumen fisik untuk menjaga akurasi pelaporan operasional dan keuangan sebesar 99%.",
+      exp1_b2:
+        "Mengelola master data sistem ERP untuk 100+ item SKU baru serta merampingkan alur verifikasi retur produk hingga memangkas waktu siklus penyelesaian dari 7 hari menjadi 24 jam (~86% lebih cepat).",
+      exp1_b3:
+        "Membangun aplikasi AppSheet dan database relasional 1-to-Many Google Sheets (stock opname 5.000+ SKU, laporan shift kasir, nota supplier, slip gaji) beserta webhook Google Apps Script untuk pencatatan pembayaran non-tunai.",
+      exp2_role: "Staff Gudang & Optimasi Operasional",
+      exp2_type: "Purnawaktu · Serang, Banten",
+      exp2_period: "Agu 2024 – Des 2024",
+      exp2_b1:
+        "Mengelola dan mengaudit akurasi stok fisik 5.000+ SKU melalui cycle count berkala dan sistem FIFO untuk meminimalkan selisih stok.",
+      exp2_b2:
+        "Mengoptimalkan tata letak gudang berdasarkan frekuensi pergerakan barang sehingga kecepatan picking meningkat 30%.",
+      exp2_b3:
+        "Menjalankan inspeksi Quality Control (QC) barang masuk untuk memastikan kesesuaian fisik dengan dokumen pengiriman dan standar pabrik.",
+
+      skills_kicker: "Kompetensi",
+      skills_title: "Keahlian Utama",
+      skills_sub: "Dikelompokkan berdasarkan bidang — berfokus pada penerapan proyek nyata tanpa bar persentase semu.",
+      sk1_title: "Data & Analytics",
+      sk2_title: "AI & Automation",
+      sk3_title: "Tools & Platforms",
+      sk4_title: "Soft Skills & Bahasa",
+      sk_cleaning: "Data Cleaning & QA",
+      sk_stats: "Statistik Deskriptif",
+      sk_rel: "Skema Relasional (1-to-Many)",
+      sk_nocode: "Workflow No-Code / Low-Code",
+      sk_recon: "Rekonsiliasi Otomatis",
+      sk_erp: "Sistem ERP",
+      ss_1: "Problem Solving Terstruktur",
+      ss_2: "Berpikir Kritis",
+      ss_3: "Ketelitian Tinggi",
+      ss_4: "Komunikasi Stakeholder",
+      ss_5: "Kolaborasi Lintas Tim",
+      lang_id: "Bahasa Indonesia (Native)",
+      lang_en: "Bahasa Inggris (Kerja / Teknis)",
+
+      proj_kicker: "Bukti Portofolio",
+      proj_title: "Proyek Pilihan",
+      proj_sub: "Studi kasus nyata dan sistem operasional. Data dummy/sampel diberi label jelas untuk menjaga kerahasiaan NDA.",
+      filter_all: "Semua (4)",
+      filter_excel: "Excel",
+      filter_sql: "SQL",
+      filter_auto: "AI & Otomasi",
+
+      cert_kicker: "Kredensial",
+      cert_title: "Sertifikasi & Pelatihan",
+      cert1_date: "2025 – Sekarang",
+      cert1_desc: "Pelatihan intensif End-to-End Data Analytics mencakup perumusan masalah, audit data Excel, Root Cause Analysis, dan PostgreSQL.",
+      cert2_date: "Feb 2025",
+      cert2_desc: "Uji kompetensi analisis data menggunakan Excel meliputi data cleaning, fungsi lookup/agregasi, Pivot Table, dashboard, dan statistik deskriptif.",
+      cert3_date: "Agu 2026",
+      cert3_sup: "Google.org & ADB",
+      cert3_desc: "Program produk Google AI (1–6 Agu 2026 · 10 jam · Terbit 9 Agu 2026) yang menghasilkan proyek akhir automasi rekonsiliasi Gemini Opal.",
+
+      contact_kicker: "Hubungi Saya",
+      contact_title: "Mari Berdiskusi tentang Data & Operasional",
+      contact_desc:
+        "Terbuka untuk posisi Data Analyst, magang, maupun kolaborasi studi kasus di bidang retail, e-commerce, operasional, dan supply chain. Hubungi langsung melalui email, LinkedIn, atau GitHub.",
+      btn_copy_email: "Salin Email",
+      btn_send_email: "Kirim Email",
+      btn_case_study: "Lihat Studi Kasus",
+      btn_live_demo: "Buka Live Demo",
+      btn_close: "Tutup",
+
+      modal_problem: "Masalah & Latar Belakang",
+      modal_solution: "Solusi yang Dibangun",
+      modal_impact: "Hasil & Dampak Terukur",
+      modal_tech: "Tech Stack & Tools",
+
+      toast_copied: "Email berhasil disalin",
+      toast_copy_fail: "Silakan pilih email secara manual untuk menyalin",
+      footer_rights: "Dibangun dengan HTML, CSS & Vanilla JS murni.",
+      footer_privacy: "Dataset sampel/dummy digunakan pada proyek terkait NDA untuk menjaga privasi dan kerahasiaan data."
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     2. Verified Project Data
+     ------------------------------------------------------------------------ */
+  const projects = [
+    {
+      id: "halomart-haloshop",
+      categories: ["excel", "sql"],
+      image: "assets/project-halomart.png",
+      demoUrl: "",
+      tools: ["Microsoft Excel", "PostgreSQL", "DBeaver", "Excalidraw"],
+      en: {
+        badge: "Sample Data",
+        period: "2026",
+        title: "E-Commerce Transaction Audit, RCA & Revenue Segmentation",
+        summary:
+          "Audited HaloShop payment conversion bottlenecks in Excel and evaluated HaloMart H1 2026 net revenue share across pricing tiers using chained PostgreSQL CTEs.",
+        metric: "Key finding: Premium drove 71.1% net revenue (IDR 34.45M) · Paid rate 80.4% → target ≥ 90%",
+        note: "Bootcamp Case Study · Sample / Training Dataset",
+        alt: "Summary chart of HaloMart H1 2026 net revenue share and HaloShop payment rate KPIs",
+        problem:
+          "HaloShop's paid transaction rate stood at only 80.4% (127 of 158 orders; 19 Pending and 12 Cancelled), leaving ~IDR 12.6M in unrealized value. Separately, HaloMart needed accurate H1 2026 (Jan–Jun 2026) net revenue figures per pricing tier before launching a 0% installment program in Semester 2.",
+        solution:
+          "In Excel, audited 158 raw records to remove 8 duplicates (150 unique records), flagged >15% discounts, designed a 6-branch Composite Health Score, conducted 5 Whys RCA, and proposed a daily follow-up SOP plus automated reminder experiment. In PostgreSQL (DBeaver), built chained CTEs (WITH, SELECT DISTINCT, COALESCE, CASE WHEN, correlated Subquery) to compute clean net revenue contribution by tier.",
+        impact: [
+          "Identified that 26 of 31 unpaid HaloShop orders (83.9%) came from expired QRIS and Bank Transfer payments; targeted saving ≥ 16 orders to reach ≥ 90% paid rate.",
+          "Across 96 unique paid H1 2026 HaloMart orders (IDR 48.42M net revenue), Premium contributed 71.1% (IDR 34.45M; 35 orders; AOV IDR 984,150), Mid-tier 15.0% (IDR 7.24M; 18 orders), and Economy 13.9% (IDR 6.73M; 43 orders).",
+          "Deduplication prevented an ~IDR 3.98M overestimate in Premium revenue (IDR 38.43M raw vs. IDR 34.45M actual) prior to promo budgeting."
+        ]
+      },
+      id: {
+        badge: "Data Sampel",
+        period: "2026",
+        title: "Audit Transaksi, RCA & Segmentasi Pendapatan E-Commerce",
+        summary:
+          "Mengaudit hambatan pelunasan HaloShop di Excel serta mengukur kontribusi pendapatan bersih HaloMart Semester 1 2026 per segmen harga dengan CTE PostgreSQL.",
+        metric: "Temuan: Segmen Premium 71,1% pendapatan (Rp34,45 jt) · Lunas 80,4% → target ≥ 90%",
+        note: "Studi Kasus Bootcamp · Dataset Latihan / Sampel",
+        alt: "Grafik ringkasan kontribusi pendapatan bersih HaloMart Semester 1 2026 dan KPI pelunasan HaloShop",
+        problem:
+          "Pada HaloShop, tingkat transaksi lunas baru mencapai 80,4% (127 dari 158; 19 Pending & 12 Batal) dengan potensi tertahan/hilang ±Rp12,6 juta. Di sisi lain, HaloMart membutuhkan perhitungan pendapatan bersih Semester 1 2026 per segmen harga sebelum meluncurkan program cicilan 0% Semester 2.",
+        solution:
+          "Di Excel, mengaudit 158 baris mentah (eliminasi 8 duplikat → 150 unik), menandai diskon >15%, menyusun Composite Health Score 6 cabang, analisis 5 Whys, serta merancang SOP follow-up dan eksperimen pengingat pembayaran. Di PostgreSQL (DBeaver), menulis CTE berantai (WITH, SELECT DISTINCT, COALESCE, CASE WHEN, Subquery) untuk segmentasi pendapatan bersih.",
+        impact: [
+          "Menemukan 26 dari 31 transaksi gagal HaloShop (83,9%) berasal dari QRIS & Transfer Bank expired; target eksperimen menyelamatkan ≥ 16 transaksi agar rasio lunas mencapai ≥ 90%.",
+          "Dari 96 transaksi lunas unik HaloMart Semester 1 2026 (total Rp48,42 juta), segmen Premium menyumbang 71,1% (Rp34,45 juta; 35 trx; rata-rata Rp984.150), Menengah 15,0% (Rp7,24 juta; 18 trx), dan Ekonomis 13,9% (Rp6,73 juta; 43 trx).",
+          "Eliminasi duplikat mencegah bias estimasi pendapatan Premium sebesar ±Rp3,98 juta (Rp38,43 juta vs. Rp34,45 juta aktual) sebelum anggaran diajukan ke mitra."
+        ]
+      }
+    },
+    {
+      id: "gemini-opal",
+      categories: ["automation"],
+      image: "assets/project-gemini-opal.png",
+      demoUrl: "https://opal.google/app/1ZeSczPjvDJ-MJYoWNVUwGjC_P2FQDjQs",
+      tools: ["Gemini Opal (AI Vision OCR)", "Google Sheets", "AppSheet"],
+      en: {
+        badge: "Live Demo · Sample Data",
+        period: "Aug 2026",
+        title: "AI-Powered Cashier Transaction Reconciliation",
+        summary:
+          "No-code AI Vision OCR workflow extracting sales receipts and bank transfer proofs into real-time MATCH / MISMATCH checks synced with Google Sheets and AppSheet.",
+        metric: "Impact: Error detection reduced from 3 days–2 months to real-time · Zero extra cost",
+        note: "Hacktiv8 Maju Bareng AI Final Project · Dummy sheet data shown",
+        alt: "3-layer architecture diagram of Gemini Opal AI cashier reconciliation workflow",
+        problem:
+          "Cashiers previously photographed sales receipts and bank transfer proofs into WhatsApp groups for manual one-by-one review by the store manager. Failed, short, or invalid transfers went undetected for 3 days to 2 months, while operational chats were buried under receipt photos.",
+        solution:
+          "Built a 3-layer no-code workflow in Gemini Opal: Input Layer (sales receipt, transfer/EDC proof, optional cashier notes), Processing Layer (AI Vision OCR extraction and automated variance formula), and Output Layer (instant MATCH / MISMATCH mobile status UI plus structured 11-column rows appended to Google Sheets linked directly to the existing AppSheet cashier app).",
+        impact: [
+          "Cut payment discrepancy detection time from 3 days–2 months down to real-time at checkout.",
+          "Blocked mismatched entries from polluting the database so cashiers could resolve issues before customers left.",
+          "Decluttered team WhatsApp operational channels and deployed with zero additional software license cost."
+        ]
+      },
+      id: {
+        badge: "Live Demo · Data Sampel",
+        period: "Agu 2026",
+        title: "Automasi Rekonsiliasi Transaksi Kasir Berbasis AI",
+        summary:
+          "Workflow no-code AI Vision OCR yang membaca foto nota & bukti transfer menjadi status COCOK / TIDAK COCOK instan serta tersinkron ke Google Sheets dan AppSheet.",
+        metric: "Dampak: Deteksi selisih 3 hari–2 bulan → real-time · Tanpa biaya lisensi baru",
+        note: "Final Project Maju Bareng AI Hacktiv8 · Tampilan data simulasi",
+        alt: "Diagram arsitektur 3 lapis workflow rekonsiliasi kasir Gemini Opal",
+        problem:
+          "Sebelumnya kasir memfoto nota dan bukti transfer ke grup WhatsApp lalu Kepala Toko memeriksa manual satu per satu. Kesalahan transfer gagal atau kurang nominal baru terdeteksi 3 hari hingga 2 bulan kemudian, sekaligus memenuhi grup WA operasional dengan tumpukan foto.",
+        solution:
+          "Membangun workflow no-code 3 lapis di Gemini Opal: Input Layer (foto nota, bukti transfer/EDC, catatan kasir opsional), Processing Layer (ekstraksi Vision OCR & rumus selisih otomatis), dan Output Layer (status mobile instan COCOK / TIDAK COCOK + 11 kolom terstruktur otomatis ke Google Sheets yang terhubung langsung ke AppSheet Laporan Kasir).",
+        impact: [
+          "Mempercepat deteksi selisih pembayaran dari 3 hari–2 bulan menjadi real-time saat transaksi berlangsung.",
+          "Menahan data tidak cocok agar tidak mengotori database sehingga kasir dapat langsung mengonfirmasi pembeli.",
+          "Membersihkan grup WA diskusi operasional toko dan berjalan tanpa biaya lisensi software tambahan (zero cost solution)."
+        ]
+      }
+    },
+    {
+      id: "retail-banking",
+      categories: ["excel"],
+      image: "assets/project-banking-dashboard.png",
+      demoUrl: "",
+      tools: ["Microsoft Excel", "Pivot Tables", "Slicers", "Data Cleaning"],
+      en: {
+        badge: "Sample Data",
+        period: "2025",
+        title: "Retail Banking Customer Profiling & Segmentation Dashboard",
+        summary:
+          "Cleaned 136 retail banking customer records and built an interactive multi-slicer Excel dashboard visualizing balance tiers, loyalty, and top Sharia savings.",
+        metric: "Scope: 136 customers · IDR 3.9B total balance · 44.85% Grade A share",
+        note: "Independent Portfolio Project · Sample Data",
+        alt: "Retail banking dashboard summary showing 136 customers, IDR 3.9B balance, and 44.85% Grade A share",
+        problem:
+          "Raw customer records for 136 retail banking accounts contained inconsistent name casing and phone number formats and lacked structured segmentation across balance tiers, loyalty tenure, or regions.",
+        solution:
+          "Standardized names and phone numbers, extracted telecom providers from phone prefixes, engineered loyalty tenure tiers and Grade A/B/C balance segments, and built an interactive Excel dashboard equipped with Month, Region, and Customer Grade slicers.",
+        impact: [
+          "Monitored 4 core KPIs at a glance: 136 Customers, Average Age 37, IDR 3.9B total balance, and 44.85% Grade A share.",
+          "Highlighted the top-performing Sharia savings product (Tab Umroh at IDR 46.0M) across regions."
+        ]
+      },
+      id: {
+        badge: "Data Sampel",
+        period: "2025",
+        title: "Dashboard Profil & Segmentasi Nasabah Perbankan Ritel",
+        summary:
+          "Membersihkan 136 data nasabah ritel dan merancang dashboard Excel interaktif multi-slicer untuk memetakan tier saldo, loyalitas, dan produk simpanan syariah.",
+        metric: "Cakupan: 136 nasabah · Saldo Rp3,9 miliar · 44,85% segmen Grade A",
+        note: "Proyek Portofolio Mandiri · Data Sampel",
+        alt: "Ringkasan dashboard perbankan ritel 136 nasabah, saldo Rp3,9 miliar, dan 44,85% Grade A",
+        problem:
+          "136 data nasabah perbankan ritel memiliki ketidakkonsistenan format nama dan nomor telepon serta belum tersegmentasi berdasarkan saldo, masa loyalitas, maupun wilayah.",
+        solution:
+          "Menstandardisasi nama dan nomor telepon, mengekstrak provider telekomunikasi dari awalan nomor, membuat kategori loyalitas serta segmen Grade A/B/C, dan membangun dashboard Excel interaktif dengan slicers Bulan, Region, dan Tipe/Grade Nasabah.",
+        impact: [
+          "Menampilkan 4 KPI utama secara dinamis: 136 Nasabah, Rata-rata Usia 37, Saldo Rp3,9 Miliar, dan 44,85% Grade A.",
+          "Memetakan kontribusi produk simpanan syariah unggulan (Tab Umroh Rp46,0 juta)."
+        ]
+      }
+    },
+    {
+      id: "appsheet-ops",
+      categories: ["automation"],
+      image: "assets/project-appsheet-ops.png",
+      demoUrl: "",
+      tools: ["AppSheet", "Google Sheets", "Google Apps Script (Webhooks)"],
+      en: {
+        badge: "Private / Sample Data",
+        period: "2024 – 2026",
+        title: "Operational, Inventory & Payroll Relational Data System",
+        summary:
+          "Digitized 5,000+ SKU stock opname, cashier shift reports, supplier invoices, and payroll logs using a 1-to-Many Sheets schema, AppSheet, and webhook validation.",
+        metric: "Scale: 5,000+ SKUs digitized into structured, audit-ready tabular records",
+        note: "Internal Build · Private / Sample Schema Only (NDA Compliant)",
+        alt: "1-to-Many relational schema diagram connecting suppliers, inventory, cashier shifts, and payroll",
+        problem:
+          "Manual recording of 5,000+ SKUs, cashier shifts, supplier invoices, and non-cash transfers was error-prone, fragmented, and hard to audit or analyze downstream.",
+        solution:
+          "Architected a 1-to-Many relational database schema in Google Sheets paired with AppSheet (data slices, grouped views, and automated PDF payslip history) plus a Google Apps Script webhook capturing WhatsApp payment proofs with mandatory field validation, UUID primary keys, and standardized timestamps.",
+        impact: [
+          "Digitized daily operational logging across 5,000+ SKUs into consistent, analysis-ready tabular records.",
+          "Improved traceability of supplier payables, cashier shift balances, and employee installment records without exposing confidential data publicly."
+        ]
+      },
+      id: {
+        badge: "Privat / Data Sampel",
+        period: "2024 – 2026",
+        title: "Sistem Data Relasional Operasional, Inventaris & Payroll",
+        summary:
+          "Mendigitalisasi stock opname 5.000+ SKU, laporan shift kasir, nota supplier, dan payroll melalui skema 1-to-Many Google Sheets, AppSheet, dan webhook Apps Script.",
+        metric: "Skala: 5.000+ SKU terdokumentasi rapi dalam tabel siap analisis",
+        note: "Sistem Internal · Skema Sampel / Privat (Sesuai NDA)",
+        alt: "Diagram skema relasional 1-to-Many untuk supplier, inventaris, shift kasir, dan payroll",
+        problem:
+          "Pencatatan manual stok 5.000+ SKU, laporan shift kasir, nota supplier, dan bukti non-tunai rawan tidak konsisten serta sulit diaudit atau diolah menjadi laporan analisis.",
+        solution:
+          "Merancang database relasional 1-to-Many di Google Sheets dan AppSheet (data slice, grouped views, serta riwayat slip gaji PDF otomatis) dilengkapi webhook Google Apps Script untuk menangkap bukti bayar WA dengan validasi kolom wajib, generator UUID primary key, dan standardisasi timestamp.",
+        impact: [
+          "Mendigitalisasi alur pencatatan harian 5.000+ SKU menjadi format tabular yang konsisten dan siap dianalisis.",
+          "Memudahkan pelacakan tagihan supplier, saldo kas shift kasir, serta riwayat cicilan karyawan."
+        ]
+      }
+    }
+  ];
+
+  /* ------------------------------------------------------------------------
+     3. State & DOM References
+     ------------------------------------------------------------------------ */
+  let currentLang = "en";
+  let currentFilter = "all";
+  let lastFocusedEl = null;
+
+  try {
+    const savedLang = localStorage.getItem("portfolio_lang");
+    if (savedLang === "id" || savedLang === "en") currentLang = savedLang;
+  } catch (e) {}
+
+  const projectsGrid = document.getElementById("projects-grid");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const langButtons = document.querySelectorAll(".lang-btn");
+  const themeToggle = document.getElementById("theme-toggle");
+  const metaThemeColor = document.getElementById("meta-theme-color");
+  const menuToggle = document.getElementById("menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  const toastEl = document.getElementById("toast");
+
+  const modalBackdrop = document.getElementById("project-modal");
+  const modalCloseBtn = document.getElementById("modal-close");
+  const modalDoneBtn = document.getElementById("modal-done-btn");
+  const modalBadge = document.getElementById("modal-badge");
+  const modalPeriod = document.getElementById("modal-period");
+  const modalTitle = document.getElementById("modal-title");
+  const modalImg = document.getElementById("modal-img");
+  const modalProblem = document.getElementById("modal-problem");
+  const modalSolution = document.getElementById("modal-solution");
+  const modalImpact = document.getElementById("modal-impact");
+  const modalTech = document.getElementById("modal-tech");
+  const modalNote = document.getElementById("modal-note");
+  const modalDemoLink = document.getElementById("modal-demo-link");
+
+  /* ------------------------------------------------------------------------
+     4. Avatar Fallback Handler (Graceful if assets/profile.jpg not added yet)
+     ------------------------------------------------------------------------ */
+  const avatarFrame = document.getElementById("avatar-frame");
+  const avatarImg = document.getElementById("avatar-img");
+  if (avatarImg && avatarFrame) {
+    avatarImg.addEventListener("error", function () {
+      avatarFrame.classList.add("is-fallback");
+    });
+    if (avatarImg.complete && avatarImg.naturalWidth === 0) {
+      avatarFrame.classList.add("is-fallback");
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Theme Switcher (Light / Dark, Default Light)
+     ------------------------------------------------------------------------ */
+  function syncThemeMeta(theme) {
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute("content", theme === "dark" ? "#0B1220" : "#0B3B6E");
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+  }
+
+  syncThemeMeta(document.documentElement.getAttribute("data-theme") || "light");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      syncThemeMeta(next);
+      try {
+        localStorage.setItem("portfolio_theme", next);
+      } catch (e) {}
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Render Projects (Safe DOM Creation — No Untrusted HTML Injection)
+     ------------------------------------------------------------------------ */
+  function renderProjects() {
+    if (!projectsGrid) return;
+    projectsGrid.textContent = "";
+
+    const filtered = projects.filter(function (p) {
+      return currentFilter === "all" || p.categories.indexOf(currentFilter) !== -1;
+    });
+
+    const t = i18n[currentLang];
+
+    filtered.forEach(function (project) {
+      const content = project[currentLang];
+
+      const card = document.createElement("article");
+      card.className = "card project-card";
+
+      const thumb = document.createElement("div");
+      thumb.className = "project-thumb";
+      const img = document.createElement("img");
+      img.src = project.image;
+      img.alt = content.alt;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.width = 960;
+      img.height = 540;
+      thumb.appendChild(img);
+
+      const body = document.createElement("div");
+      body.className = "project-body";
+
+      const meta = document.createElement("div");
+      meta.className = "project-meta";
+      const badge = document.createElement("span");
+      badge.className = "data-badge";
+      badge.textContent = content.badge;
+      const period = document.createElement("span");
+      period.className = "project-period";
+      period.textContent = content.period;
+      meta.appendChild(badge);
+      meta.appendChild(period);
+
+      const title = document.createElement("h3");
+      title.className = "project-title";
+      title.textContent = content.title;
+
+      const summary = document.createElement("p");
+      summary.className = "project-summary";
+      summary.textContent = content.summary;
+
+      const metric = document.createElement("div");
+      metric.className = "project-metric";
+      metric.textContent = content.metric;
+
+      const tags = document.createElement("div");
+      tags.className = "tag-row";
+      project.tools.forEach(function (tool) {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = tool;
+        tags.appendChild(tag);
+      });
+
+      const footer = document.createElement("div");
+      footer.className = "project-footer";
+
+      const detailBtn = document.createElement("button");
+      detailBtn.type = "button";
+      detailBtn.className = "btn btn-primary btn-sm";
+      detailBtn.textContent = t.btn_case_study;
+      detailBtn.addEventListener("click", function () {
+        openModal(project, detailBtn);
+      });
+      footer.appendChild(detailBtn);
+
+      if (project.demoUrl) {
+        const demoLink = document.createElement("a");
+        demoLink.href = project.demoUrl;
+        demoLink.target = "_blank";
+        demoLink.rel = "noopener noreferrer";
+        demoLink.className = "btn btn-secondary btn-sm";
+        demoLink.textContent = t.btn_live_demo;
+        footer.appendChild(demoLink);
+      }
+
+      body.appendChild(meta);
+      body.appendChild(title);
+      body.appendChild(summary);
+      body.appendChild(metric);
+      body.appendChild(tags);
+      body.appendChild(footer);
+
+      card.appendChild(thumb);
+      card.appendChild(body);
+      projectsGrid.appendChild(card);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Language Switcher (EN / ID, Default EN)
+     ------------------------------------------------------------------------ */
+  function applyLanguage(lang) {
+    currentLang = lang === "id" ? "id" : "en";
+    const dict = i18n[currentLang];
+
+    document.documentElement.setAttribute("lang", currentLang);
+    document.title = dict.page_title;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+
+    langButtons.forEach(function (btn) {
+      const isActive = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+
+    try {
+      localStorage.setItem("portfolio_lang", currentLang);
+    } catch (e) {}
+
+    renderProjects();
+  }
+
+  langButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const selected = btn.getAttribute("data-lang");
+      if (selected !== currentLang) {
+        applyLanguage(selected);
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     8. Project Category Filter
+     ------------------------------------------------------------------------ */
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentFilter = btn.getAttribute("data-filter") || "all";
+      filterButtons.forEach(function (b) {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      renderProjects();
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     9. Accessible Case Study Modal
+     ------------------------------------------------------------------------ */
+  function openModal(project, triggerEl) {
+    if (!modalBackdrop) return;
+    lastFocusedEl = triggerEl || document.activeElement;
+    const content = project[currentLang];
+
+    modalBadge.textContent = content.badge;
+    modalPeriod.textContent = content.period;
+    modalTitle.textContent = content.title;
+    modalImg.src = project.image;
+    modalImg.alt = content.alt;
+    modalProblem.textContent = content.problem;
+    modalSolution.textContent = content.solution;
+    modalNote.textContent = content.note;
+
+    modalImpact.textContent = "";
+    content.impact.forEach(function (item) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      modalImpact.appendChild(li);
+    });
+
+    modalTech.textContent = "";
+    project.tools.forEach(function (tool) {
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = tool;
+      modalTech.appendChild(tag);
+    });
+
+    if (project.demoUrl) {
+      modalDemoLink.href = project.demoUrl;
+      modalDemoLink.hidden = false;
+    } else {
+      modalDemoLink.hidden = true;
+    }
+
+    modalBackdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    modalCloseBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modalBackdrop || modalBackdrop.hidden) return;
+    modalBackdrop.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
+  if (modalDoneBtn) modalDoneBtn.addEventListener("click", closeModal);
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener("click", function (e) {
+      if (e.target === modalBackdrop) closeModal();
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (modalBackdrop && !modalBackdrop.hidden) {
+        closeModal();
+      }
+      if (mobileNav && !mobileNav.hidden) {
+        toggleMobileMenu(false);
+      }
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     10. Mobile Navigation Drawer
+     ------------------------------------------------------------------------ */
+  function toggleMobileMenu(forceState) {
+    if (!menuToggle || !mobileNav) return;
+    const shouldOpen = typeof forceState === "boolean" ? forceState : mobileNav.hidden;
+    mobileNav.hidden = !shouldOpen;
+    menuToggle.setAttribute("aria-expanded", String(shouldOpen));
+    menuToggle.setAttribute("aria-label", shouldOpen ? "Close navigation menu" : "Open navigation menu");
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+      toggleMobileMenu();
+    });
+  }
+
+  document.querySelectorAll(".mobile-nav-link").forEach(function (link) {
+    link.addEventListener("click", function () {
+      toggleMobileMenu(false);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     11. Active Scroll Spy for Sticky Header Links
+     ------------------------------------------------------------------------ */
+  const sectionIds = ["about", "education", "experience", "skills", "projects", "certifications", "contact"];
+  const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const id = "#" + entry.target.id;
+            navLinks.forEach(function (link) {
+              link.classList.toggle("active", link.getAttribute("href") === id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    sectionIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     12. Copy Email + Toast Notification
+     ------------------------------------------------------------------------ */
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.hidden = true;
+    }, 2400);
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", function () {
+      const dict = i18n[currentLang];
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(EMAIL).then(
+          function () { showToast(dict.toast_copied); },
+          function () { fallbackCopy(dict); }
+        );
+      } else {
+        fallbackCopy(dict);
+      }
+    });
+  }
+
+  function fallbackCopy(dict) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = EMAIL;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(dict.toast_copied);
+    } catch (e) {
+      showToast(dict.toast_copy_fail);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     13. Initialize
+     ------------------------------------------------------------------------ */
+  applyLanguage(currentLang);
+})();
