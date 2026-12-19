@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhamad Azril Noviyan — Data Analyst Portfolio</title>
+  <meta name="description" content="Data Analyst portfolio of Muhamad Azril Noviyan. Bridging operational processes and business decisions with Excel, SQL (PostgreSQL), AppSheet, Google Apps Script, and AI Vision OCR." />
+  <meta name="author" content="Muhamad Azril Noviyan" />
+  <meta name="theme-color" content="#0B3B6E" id="meta-theme-color" />
+  <meta property="og:title" content="Muhamad Azril Noviyan — Data Analyst Portfolio" />
+  <meta property="og:description" content="Bridging operational processes &amp; business decisions with data. Explore verified projects in Excel, SQL (PostgreSQL), and AI automation." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+
+  <!-- Typography: Modern Sans (Plus Jakarta Sans + Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('portfolio_theme');
+        var theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var savedLang = localStorage.getItem('portfolio_lang');
+        if (savedLang === 'id' || savedLang === 'en') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
+
+  <!-- Sticky Solid Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Muhamad Azril Noviyan — Home">
+        <span class="brand-mark" aria-hidden="true">MN</span>
+        <span class="brand-text">Azril Noviyan</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+        <a href="#education" class="nav-link" data-i18n="nav_education">Education</a>
+        <a href="#experience" class="nav-link" data-i18n="nav_experience">Experience</a>
+        <a href="#skills" class="nav-link" data-i18n="nav_skills">Skills</a>
+        <a href="#projects" class="nav-link" data-i18n="nav_projects">Projects</a>
+        <a href="#certifications" class="nav-link" data-i18n="nav_certifications">Certifications</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#about" class="mobile-nav-link" data-i18n="nav_about">About</a>
+      <a href="#education" class="mobile-nav-link" data-i18n="nav_education">Education</a>
+      <a href="#experience" class="mobile-nav-link" data-i18n="nav_experience">Experience</a>
+      <a href="#skills" class="mobile-nav-link" data-i18n="nav_skills">Skills</a>
+      <a href="#projects" class="mobile-nav-link" data-i18n="nav_projects">Projects</a>
+      <a href="#certifications" class="mobile-nav-link" data-i18n="nav_certifications">Certifications</a>
+      <a href="#contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO (Centered Hero + Rounded Square Avatar) -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-inner">
+        <div class="avatar-frame" id="avatar-frame">
+          <img
+            src="assets/profile.jpg"
+            alt="Muhamad Azril Noviyan"
+            class="avatar-img"
+            id="avatar-img"
+            width="136"
+            height="136"
+          />
+          <span class="avatar-fallback" id="avatar-fallback" aria-hidden="true">MN</span>
+        </div>
+
+        <span class="role-badge" data-i18n="hero_role">Data Analyst</span>
+        <h1 class="hero-title">Muhamad Azril Noviyan</h1>
+        <p class="hero-tagline" data-i18n="hero_tagline">
+          Bridging operational processes &amp; business decisions with data
+        </p>
+
+        <ul class="hero-highlights" aria-label="Career highlights">
+          <li class="highlight-pill">
+            <strong>2+</strong> <span data-i18n="hl_exp">Years Ops Data</span>
+          </li>
+          <li class="highlight-pill">
+            <strong>5,000+</strong> <span data-i18n="hl_sku">SKUs Managed</span>
+          </li>
+          <li class="highlight-pill">
+            <strong>99%</strong> <span data-i18n="hl_acc">Reporting Accuracy</span>
+          </li>
+          <li class="highlight-pill">
+            <strong>4</strong> <span data-i18n="hl_proj">Featured Projects</span>
+          </li>
+          <li class="highlight-pill">
+            <strong>3</strong> <span data-i18n="hl_cert">Certifications</span>
+          </li>
+        </ul>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" data-i18n="hero_cta_projects">View Projects</a>
+          <a href="#contact" class="btn btn-secondary" data-i18n="hero_cta_contact">Contact Me</a>
+        </div>
+
+        <div class="hero-socials" aria-label="Professional links">
+          <a href="mailto:m.azril.noviyan@gmail.com" class="social-pill" aria-label="Email Muhamad Azril Noviyan">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Email</span>
+          </a>
+          <a href="https://www.linkedin.com/in/muhamad-azril-noviyan" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/Muhamad-Azril-Noviyan" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROFILE (ABOUT) -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="about_kicker">Profile</span>
+          <h2 class="section-title" data-i18n="about_title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="card about-main">
+            <p class="about-bio" data-i18n="about_bio">
+              Final-year Industrial Engineering student at Universitas Banten Jaya with 2+ years of practical experience in operational administration, inventory control (5,000+ SKUs), and daily transaction reporting at 99% accuracy. Focused on Data Cleaning, Exploratory Data Analysis (EDA), Root Cause Analysis (5 Whys), interactive dashboarding, and workflow automation using Microsoft Excel, Google Sheets, SQL (PostgreSQL), AppSheet, Google Apps Script, and Gemini Opal.
+            </p>
+            <div class="mission-box">
+              <h3 class="mission-label" data-i18n="about_mission_label">Career Focus</h3>
+              <p class="mission-text" data-i18n="about_mission">
+                Transforming manual operational logs and unstructured records into clean, automated data systems that support measurable business decisions.
+              </p>
+            </div>
+          </article>
+
+          <aside class="card about-meta" aria-label="Profile details">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="meta_location_label">Location</span>
+              <span class="meta-value" data-i18n="meta_location_val">Kota Serang, Banten (Open to Jabodetabek)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="meta_role_label">Current Role</span>
+              <span class="meta-value" data-i18n="meta_role_val">Administration Officer · PT Mulya Plastik Serang</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="meta_target_label">Target Opportunities</span>
+              <span class="meta-value" data-i18n="meta_target_val">Data Analyst / Junior / Intern (Retail, Operations, E-Commerce, Supply Chain)</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EDUCATION -->
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="edu_kicker">Academic Background</span>
+          <h2 class="section-title" data-i18n="edu_title">Education</h2>
+        </div>
+
+        <article class="card edu-card">
+          <div class="edu-top">
+            <div>
+              <h3 class="card-title">Universitas Banten Jaya</h3>
+              <p class="edu-degree" data-i18n="edu_degree">Bachelor of Science (S1) in Industrial Engineering — Evening Class (Final Year)</p>
+            </div>
+            <div class="edu-meta-right">
+              <span class="period-badge" data-i18n="edu_period">2024 – Expected 2027</span>
+              <span class="edu-loc">Kota Serang, Banten</span>
+            </div>
+          </div>
+          <p class="edu-focus" data-i18n="edu_focus">
+            Focus areas: Data Analytics, Operational Efficiency, and Quality Control &amp; Assurance.
+          </p>
+          <div class="tag-row" aria-label="Relevant coursework">
+            <span class="tag" data-i18n="cw_1">Data Analytics</span>
+            <span class="tag" data-i18n="cw_2">Quality Control &amp; Assurance</span>
+            <span class="tag" data-i18n="cw_3">Logistics &amp; Supply Chain Management</span>
+            <span class="tag" data-i18n="cw_4">Work System Design</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EXPERIENCES -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="exp_kicker">Career Journey</span>
+          <h2 class="section-title" data-i18n="exp_title">Experiences</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item card">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="exp-top">
+              <div>
+                <h3 class="card-title" data-i18n="exp1_role">Administration Officer</h3>
+                <p class="exp-company">PT Mulya Plastik Serang · <span data-i18n="exp1_type">Full-time · Serang, Banten</span></p>
+              </div>
+              <span class="period-badge" data-i18n="exp1_period">Dec 2024 – Present</span>
+            </div>
+            <ul class="detail-list">
+              <li data-i18n="exp1_b1">Verified and reconciled 150+ daily sales notes and transaction reports against physical records, maintaining 99% operational and financial reporting accuracy.</li>
+              <li data-i18n="exp1_b2">Maintained ERP master data for 100+ new SKUs and streamlined product return workflows, cutting turnaround time from 7 days to 24 hours (~86% faster).</li>
+              <li data-i18n="exp1_b3">Built AppSheet apps and 1-to-Many Google Sheets relational databases (5,000+ SKU stock opname, cashier shift reports, supplier invoices, payroll slips) alongside Google Apps Script webhook logging for non-cash payments.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item card">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="exp-top">
+              <div>
+                <h3 class="card-title" data-i18n="exp2_role">Warehouse Staff &amp; Operational Optimization</h3>
+                <p class="exp-company">PT Mulya Plastik Serang · <span data-i18n="exp2_type">Full-time · Serang, Banten</span></p>
+              </div>
+              <span class="period-badge" data-i18n="exp2_period">Aug 2024 – Dec 2024</span>
+            </div>
+            <ul class="detail-list">
+              <li data-i18n="exp2_b1">Managed and audited physical inventory accuracy across 5,000+ SKUs using periodic cycle counts and FIFO tracking to minimize stock variance.</li>
+              <li data-i18n="exp2_b2">Reorganized warehouse storage layout based on SKU movement frequency, improving order picking speed by 30%.</li>
+              <li data-i18n="exp2_b3">Conducted incoming Quality Control (QC) inspections to verify physical goods against shipping documents and factory standards.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: CORE SKILLS -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="skills_kicker">Capabilities</span>
+          <h2 class="section-title" data-i18n="skills_title">Core Skills</h2>
+          <p class="section-subtitle" data-i18n="skills_sub">Grouped by discipline — focused on real project application rather than arbitrary percentages.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card skill-card">
+            <h3 class="skill-title" data-i18n="sk1_title">Data &amp; Analytics</h3>
+            <div class="tag-row">
+              <span class="tag">Microsoft Excel</span>
+              <span class="tag">XLOOKUP / INDEX-MATCH</span>
+              <span class="tag">Pivot Tables &amp; Slicers</span>
+              <span class="tag">SQL (PostgreSQL)</span>
+              <span class="tag">CTE &amp; Subqueries</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag" data-i18n="sk_cleaning">Data Cleaning &amp; QA</span>
+              <span class="tag">EDA</span>
+              <span class="tag" data-i18n="sk_stats">Descriptive Statistics</span>
+              <span class="tag">RCA (5 Whys &amp; Issue Tree)</span>
+              <span class="tag" data-i18n="sk_rel">Relational Schema (1-to-Many)</span>
+            </div>
+          </article>
+
+          <article class="card skill-card">
+            <h3 class="skill-title" data-i18n="sk2_title">AI &amp; Automation</h3>
+            <div class="tag-row">
+              <span class="tag">Gemini Opal (AI Vision OCR)</span>
+              <span class="tag">Google Apps Script</span>
+              <span class="tag">Webhooks &amp; UUID Keys</span>
+              <span class="tag">AppSheet</span>
+              <span class="tag" data-i18n="sk_nocode">No-Code / Low-Code Workflows</span>
+              <span class="tag" data-i18n="sk_recon">Automated Reconciliation</span>
+            </div>
+          </article>
+
+          <article class="card skill-card">
+            <h3 class="skill-title" data-i18n="sk3_title">Tools &amp; Platforms</h3>
+            <div class="tag-row">
+              <span class="tag">DBeaver</span>
+              <span class="tag" data-i18n="sk_erp">ERP Systems</span>
+              <span class="tag">Google Workspace</span>
+              <span class="tag">Excalidraw</span>
+              <span class="tag">GitHub</span>
+            </div>
+          </article>
+
+          <article class="card skill-card">
+            <h3 class="skill-title" data-i18n="sk4_title">Soft Skills &amp; Languages</h3>
+            <div class="tag-row">
+              <span class="tag" data-i18n="ss_1">Structured Problem Solving</span>
+              <span class="tag" data-i18n="ss_2">Critical Thinking</span>
+              <span class="tag" data-i18n="ss_3">Attention to Detail</span>
+              <span class="tag" data-i18n="ss_4">Stakeholder Communication</span>
+              <span class="tag" data-i18n="ss_5">Cross-Functional Collaboration</span>
+              <span class="tag tag-outline" data-i18n="lang_id">Bahasa Indonesia (Native)</span>
+              <span class="tag tag-outline" data-i18n="lang_en">English (Working / Technical)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5B: FEATURED PROJECTS (3-col Desktop / 2-col Tablet / 1-col Mobile) -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="proj_kicker">Portfolio Evidence</span>
+          <h2 class="section-title" data-i18n="proj_title">Featured Projects</h2>
+          <p class="section-subtitle" data-i18n="proj_sub">Real case studies and operational builds. Dummy or sample datasets are clearly labeled to respect confidentiality.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all" data-i18n="filter_all">All (4)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="excel" data-i18n="filter_excel">Excel</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="sql" data-i18n="filter_sql">SQL</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="automation" data-i18n="filter_auto">AI &amp; Automation</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CERTIFICATIONS & TRAINING -->
+    <section class="section section-alt" id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="cert_kicker">Credentials</span>
+          <h2 class="section-title" data-i18n="cert_title">Certifications &amp; Training</h2>
+        </div>
+
+        <div class="certs-grid">
+          <article class="card cert-card">
+            <span class="period-badge" data-i18n="cert1_date">2025 – Present</span>
+            <h3 class="card-title">Data Analyst Bootcamp (HaloCamp)</h3>
+            <p class="cert-issuer">HaloTech Academy</p>
+            <p class="cert-desc" data-i18n="cert1_desc">Intensive training in End-to-End Data Analytics, problem framing, Excel data auditing, Root Cause Analysis, and PostgreSQL.</p>
+          </article>
+
+          <article class="card cert-card">
+            <span class="period-badge" data-i18n="cert2_date">Feb 2025</span>
+            <h3 class="card-title">Certified Data Analysis Using Excel</h3>
+            <p class="cert-issuer">HaloTech Academy</p>
+            <p class="cert-id">ID: <code>HTA26-DAME7-017</code></p>
+            <p class="cert-desc" data-i18n="cert2_desc">Competency assessment covering data cleaning, lookup/aggregation functions, Pivot Tables, dashboards, and descriptive statistics.</p>
+          </article>
+
+          <article class="card cert-card">
+            <span class="period-badge" data-i18n="cert3_date">Aug 2026</span>
+            <h3 class="card-title">Maju Bareng AI: AI for Work &amp; Career Readiness</h3>
+            <p class="cert-issuer">Hacktiv8 Indonesia · <span data-i18n="cert3_sup">Google.org &amp; ADB</span></p>
+            <p class="cert-id">ID: <code>09828/H8/CSR/MBA2/VIII/2026</code></p>
+            <p class="cert-desc" data-i18n="cert3_desc">Google AI Products program (1–6 Aug 2026 · 10 hours · Issued 9 Aug 2026) culminating in the Gemini Opal AI reconciliation project.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT & CTA -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="card contact-card">
+          <span class="section-kicker" data-i18n="contact_kicker">Get In Touch</span>
+          <h2 class="section-title" data-i18n="contact_title">Let&rsquo;s Talk Data &amp; Operations</h2>
+          <p class="contact-desc" data-i18n="contact_desc">
+            Open to Data Analyst roles, internships, and collaborative case studies across retail, e-commerce, operations, and supply chain. Reach out directly via email, LinkedIn, or GitHub.
+          </p>
+
+          <div class="contact-email-row">
+            <span class="email-display" id="email-text">m.azril.noviyan@gmail.com</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn" data-i18n="btn_copy_email">Copy Email</button>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:m.azril.noviyan@gmail.com" class="btn btn-primary" data-i18n="btn_send_email">Send Email</a>
+            <a href="https://www.linkedin.com/in/muhamad-azril-noviyan" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Muhamad-Azril-Noviyan" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Muhamad Azril Noviyan. <span data-i18n="footer_rights">Built with pure HTML, CSS &amp; Vanilla JS.</span></p>
+      <p class="footer-note" data-i18n="footer_privacy">Sample &amp; dummy datasets are used where required to comply with NDA and privacy standards.</p>
+    </div>
+  </footer>
+
+  <!-- Accessible Case Study Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <div class="modal-meta-row">
+            <span class="modal-badge" id="modal-badge"></span>
+            <span class="modal-period" id="modal-period"></span>
+          </div>
+          <h3 class="modal-title" id="modal-title"></h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close case study dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-image-wrap">
+          <img id="modal-img" src="" alt="" />
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modal_problem">Problem &amp; Context</h4>
+          <p id="modal-problem"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modal_solution">Solution Built</h4>
+          <p id="modal-solution"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modal_impact">Verified Results &amp; Impact</h4>
+          <ul class="detail-list" id="modal-impact"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modal_tech">Tech Stack &amp; Tools</h4>
+          <div class="tag-row" id="modal-tech"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer" id="modal-footer">
+        <span class="modal-note" id="modal-note"></span>
+        <div class="modal-footer-actions">
+          <a href="#" class="btn btn-primary btn-sm" id="modal-demo-link" target="_blank" rel="noopener noreferrer" hidden data-i18n="btn_live_demo">Open Live Demo</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="modal-done-btn" data-i18n="btn_close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
