@@ -9,6 +9,9 @@
 
   const EMAIL = "m.azril.noviyan@gmail.com";
 
+  /* Set to true when Live Demo links are verified & ready for public review */
+  const SHOW_LIVE_DEMO = false;
+
   /* ------------------------------------------------------------------------
      1. Bilingual UI Translations (100% Verified Data)
      ------------------------------------------------------------------------ */
@@ -32,6 +35,7 @@
       hl_proj: "Featured Projects",
       hl_cert: "Certifications",
       hero_cta_projects: "View Projects",
+      hero_cta_cv: "View CV (PDF)",
       hero_cta_contact: "Contact Me",
 
       about_kicker: "Profile",
@@ -81,24 +85,11 @@
 
       skills_kicker: "Capabilities",
       skills_title: "Core Skills",
-      skills_sub: "Grouped by discipline — focused on real project application rather than arbitrary percentages.",
-      sk1_title: "Data & Analytics",
-      sk2_title: "AI & Automation",
-      sk3_title: "Tools & Platforms",
-      sk4_title: "Soft Skills & Languages",
-      sk_cleaning: "Data Cleaning & QA",
-      sk_stats: "Descriptive Statistics",
-      sk_rel: "Relational Schema (1-to-Many)",
-      sk_nocode: "No-Code / Low-Code Workflows",
-      sk_recon: "Automated Reconciliation",
-      sk_erp: "ERP Systems",
-      ss_1: "Structured Problem Solving",
-      ss_2: "Critical Thinking",
-      ss_3: "Attention to Detail",
-      ss_4: "Stakeholder Communication",
-      ss_5: "Cross-Functional Collaboration",
-      lang_id: "Bahasa Indonesia (Native)",
-      lang_en: "English (Working / Technical)",
+      skills_sub: "Practical stack across analytics, automation, operational systems, and communication — focused on real project application.",
+      skills_all: "All",
+      skills_discipline: "Discipline",
+      skills_read_more: "Read more",
+      skills_show_less: "Show less",
 
       proj_kicker: "Portfolio Evidence",
       proj_title: "Featured Projects",
@@ -110,6 +101,7 @@
 
       cert_kicker: "Credentials",
       cert_title: "Certifications & Training",
+      cert1_status: "In Progress",
       cert1_date: "2025 – Present",
       cert1_desc: "Intensive training in End-to-End Data Analytics, problem framing, Excel data auditing, Root Cause Analysis, and PostgreSQL.",
       cert2_date: "Feb 2025",
@@ -117,6 +109,7 @@
       cert3_date: "Aug 2026",
       cert3_sup: "Google.org & ADB",
       cert3_desc: "Google AI Products program (1–6 Aug 2026 · 10 hours · Issued 9 Aug 2026) culminating in the Gemini Opal AI reconciliation project.",
+      btn_view_cert: "View Certificate PDF",
 
       contact_kicker: "Get In Touch",
       contact_title: "Let’s Talk Data & Operations",
@@ -125,6 +118,7 @@
       btn_copy_email: "Copy Email",
       btn_send_email: "Send Email",
       btn_case_study: "View Case Study",
+      btn_view_pdf: "View Full PDF",
       btn_live_demo: "Open Live Demo",
       btn_close: "Close",
 
@@ -135,7 +129,7 @@
 
       toast_copied: "Email copied to clipboard",
       toast_copy_fail: "Select the email manually to copy",
-      footer_rights: "Built with pure HTML, CSS & Vanilla JS.",
+      footer_rights: "All rights reserved.",
       footer_privacy: "Sample & dummy datasets are used where required to comply with NDA and privacy standards."
     },
 
@@ -158,6 +152,7 @@
       hl_proj: "Proyek Utama",
       hl_cert: "Sertifikasi",
       hero_cta_projects: "Lihat Proyek",
+      hero_cta_cv: "Lihat CV (PDF)",
       hero_cta_contact: "Hubungi Saya",
 
       about_kicker: "Profil",
@@ -207,24 +202,11 @@
 
       skills_kicker: "Kompetensi",
       skills_title: "Keahlian Utama",
-      skills_sub: "Dikelompokkan berdasarkan bidang — berfokus pada penerapan proyek nyata tanpa bar persentase semu.",
-      sk1_title: "Data & Analytics",
-      sk2_title: "AI & Automation",
-      sk3_title: "Tools & Platforms",
-      sk4_title: "Soft Skills & Bahasa",
-      sk_cleaning: "Data Cleaning & QA",
-      sk_stats: "Statistik Deskriptif",
-      sk_rel: "Skema Relasional (1-to-Many)",
-      sk_nocode: "Workflow No-Code / Low-Code",
-      sk_recon: "Rekonsiliasi Otomatis",
-      sk_erp: "Sistem ERP",
-      ss_1: "Problem Solving Terstruktur",
-      ss_2: "Berpikir Kritis",
-      ss_3: "Ketelitian Tinggi",
-      ss_4: "Komunikasi Stakeholder",
-      ss_5: "Kolaborasi Lintas Tim",
-      lang_id: "Bahasa Indonesia (Native)",
-      lang_en: "Bahasa Inggris (Kerja / Teknis)",
+      skills_sub: "Keahlian praktis di bidang analitik, otomasi, sistem operasional, dan komunikasi — berbasis penerapan proyek nyata.",
+      skills_all: "Semua",
+      skills_discipline: "Bidang",
+      skills_read_more: "Lihat lainnya",
+      skills_show_less: "Ringkas",
 
       proj_kicker: "Bukti Portofolio",
       proj_title: "Proyek Pilihan",
@@ -236,6 +218,7 @@
 
       cert_kicker: "Kredensial",
       cert_title: "Sertifikasi & Pelatihan",
+      cert1_status: "Sedang Berjalan",
       cert1_date: "2025 – Sekarang",
       cert1_desc: "Pelatihan intensif End-to-End Data Analytics mencakup perumusan masalah, audit data Excel, Root Cause Analysis, dan PostgreSQL.",
       cert2_date: "Feb 2025",
@@ -243,6 +226,7 @@
       cert3_date: "Agu 2026",
       cert3_sup: "Google.org & ADB",
       cert3_desc: "Program produk Google AI (1–6 Agu 2026 · 10 jam · Terbit 9 Agu 2026) yang menghasilkan proyek akhir automasi rekonsiliasi Gemini Opal.",
+      btn_view_cert: "Lihat Sertifikat PDF",
 
       contact_kicker: "Hubungi Saya",
       contact_title: "Mari Berdiskusi tentang Data & Operasional",
@@ -251,6 +235,7 @@
       btn_copy_email: "Salin Email",
       btn_send_email: "Kirim Email",
       btn_case_study: "Lihat Studi Kasus",
+      btn_view_pdf: "Lihat PDF Lengkap",
       btn_live_demo: "Buka Live Demo",
       btn_close: "Tutup",
 
@@ -261,21 +246,124 @@
 
       toast_copied: "Email berhasil disalin",
       toast_copy_fail: "Silakan pilih email secara manual untuk menyalin",
-      footer_rights: "Dibangun dengan HTML, CSS & Vanilla JS murni.",
+      footer_rights: "Hak cipta dilindungi.",
       footer_privacy: "Dataset sampel/dummy digunakan pada proyek terkait NDA untuk menjaga privasi dan kerahasiaan data."
     }
   };
 
   /* ------------------------------------------------------------------------
-     2. Verified Project Data
+     2. Core Skills Categories (Dynamic Tabs + Expandable Rows)
+     ------------------------------------------------------------------------ */
+  const skillCategories = [
+    {
+      id: "data",
+      accent: "blue",
+      iconPath: '<path d="M3 3v18h18"></path><rect x="7" y="10" width="3" height="7" rx="1"></rect><rect x="12" y="6" width="3" height="11" rx="1"></rect><rect x="17" y="13" width="3" height="4" rx="1"></rect>',
+      en: { title: "Data & Analytics" },
+      idLabel: { title: "Data & Analitik" },
+      items: [
+        { en: "Microsoft Excel", id: "Microsoft Excel" },
+        { en: "XLOOKUP / INDEX-MATCH", id: "XLOOKUP / INDEX-MATCH" },
+        { en: "Pivot Tables & Slicers", id: "Pivot Table & Slicers" },
+        { en: "SQL (PostgreSQL)", id: "SQL (PostgreSQL)" },
+        { en: "CTE & Subqueries", id: "CTE & Subqueries" },
+        { en: "Google Sheets", id: "Google Sheets" },
+        { en: "Data Cleaning & QA", id: "Data Cleaning & QA" },
+        { en: "Exploratory Data Analysis (EDA)", id: "Exploratory Data Analysis (EDA)" },
+        { en: "Descriptive Statistics", id: "Statistik Deskriptif" },
+        { en: "RCA (5 Whys & Issue Tree)", id: "RCA (5 Whys & Issue Tree)" },
+        { en: "Relational Schema (1-to-Many)", id: "Skema Relasional (1-to-Many)" }
+      ]
+    },
+    {
+      id: "automation",
+      accent: "teal",
+      iconPath: '<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path><circle cx="12" cy="12" r="3"></circle>',
+      en: { title: "AI & Automation" },
+      idLabel: { title: "AI & Otomasi" },
+      items: [
+        { en: "Gemini Opal (AI Vision OCR)", id: "Gemini Opal (AI Vision OCR)" },
+        { en: "Google Apps Script", id: "Google Apps Script" },
+        { en: "Webhooks & UUID Keys", id: "Webhooks & UUID Keys" },
+        { en: "AppSheet", id: "AppSheet" },
+        { en: "No-Code / Low-Code Workflows", id: "Workflow No-Code / Low-Code" },
+        { en: "Automated Reconciliation", id: "Rekonsiliasi Otomatis" }
+      ]
+    },
+    {
+      id: "tools",
+      accent: "indigo",
+      iconPath: '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>',
+      en: { title: "Tools & Platforms" },
+      idLabel: { title: "Tools & Platform" },
+      items: [
+        { en: "DBeaver", id: "DBeaver" },
+        { en: "ERP Systems", id: "Sistem ERP" },
+        { en: "Google Workspace", id: "Google Workspace" },
+        { en: "Excalidraw", id: "Excalidraw" },
+        { en: "GitHub", id: "GitHub" }
+      ]
+    },
+    {
+      id: "soft",
+      accent: "amber",
+      iconPath: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>',
+      en: { title: "Soft Skills & Languages" },
+      idLabel: { title: "Soft Skills & Bahasa" },
+      items: [
+        { en: "Structured Problem Solving", id: "Problem Solving Terstruktur" },
+        { en: "Critical Thinking", id: "Berpikir Kritis" },
+        { en: "Attention to Detail", id: "Ketelitian Tinggi" },
+        { en: "Stakeholder Communication", id: "Komunikasi Stakeholder" },
+        { en: "Cross-Functional Collaboration", id: "Kolaborasi Lintas Tim" },
+        { en: "Bahasa Indonesia (Native)", id: "Bahasa Indonesia (Native)" },
+        { en: "English (Working / Technical)", id: "Bahasa Inggris (Kerja / Teknis)" }
+      ]
+    }
+  ];
+
+  const DEFAULT_VISIBLE_SKILLS = 4;
+  let currentSkillFilter = "all";
+  const expandedSkillCards = {};
+
+  /* ------------------------------------------------------------------------
+     3. Verified Project Data (With Real Visual Assets & PDF Links)
      ------------------------------------------------------------------------ */
   const projects = [
     {
       id: "halomart-haloshop",
       categories: ["excel", "sql"],
-      image: "assets/project-halomart.png",
+      image: "assets/project-halomart.jpg",
+      pdfUrl: "assets/docs/PORTFOLIO_HaloShop_Muhamad_Azril_Noviyan.pdf",
       demoUrl: "",
       tools: ["Microsoft Excel", "PostgreSQL", "DBeaver", "Excalidraw"],
+      gallery: [
+        {
+          src: "assets/project-halomart.jpg",
+          en: { label: "HaloShop EDA", caption: "HaloShop exploratory check: 26 of 31 unpaid orders came from non-cash payments." },
+          id: { label: "EDA HaloShop", caption: "Hasil eksplorasi HaloShop: 26 dari 31 transaksi tidak lunas berasal dari non-tunai." }
+        },
+        {
+          src: "assets/project-haloshop-rca.jpg",
+          en: { label: "5 Whys RCA", caption: "Root Cause Analysis diagram mapping payment expiry back to missing monitoring SOP." },
+          id: { label: "RCA 5 Whys", caption: "Diagram akar masalah 5 Whys dari transaksi expired hingga ketiadaan SOP monitoring." }
+        },
+        {
+          src: "assets/project-haloshop-insight.jpg",
+          en: { label: "Actionable Insight", caption: "Short-term CS follow-up SOP & long-term automated payment reminder recommendation." },
+          id: { label: "Insight & Saran", caption: "Rekomendasi jangka pendek SOP CS pukul 16:00 & notifikasi pengingat otomatis." }
+        },
+        {
+          src: "assets/project-halomart-sql.png",
+          en: { label: "SQL CTE Query", caption: "HaloMart H1 2026 chained PostgreSQL CTEs with deduplication, COALESCE, and CASE WHEN." },
+          id: { label: "Query CTE SQL", caption: "CTE berantai PostgreSQL HaloMart Semester 1 2026 (DISTINCT, COALESCE, CASE WHEN)." }
+        },
+        {
+          src: "assets/project-halomart-output.png",
+          en: { label: "Query Output", caption: "DBeaver result: Premium tier drove 71.1% net revenue (IDR 34.45M across 35 orders)." },
+          id: { label: "Output DBeaver", caption: "Hasil DBeaver: Segmen Premium menyumbang 71,1% (Rp34,45 jt dari 35 transaksi)." }
+        }
+      ],
       en: {
         badge: "Sample Data",
         period: "2026",
@@ -284,7 +372,7 @@
           "Audited HaloShop payment conversion bottlenecks in Excel and evaluated HaloMart H1 2026 net revenue share across pricing tiers using chained PostgreSQL CTEs.",
         metric: "Key finding: Premium drove 71.1% net revenue (IDR 34.45M) · Paid rate 80.4% → target ≥ 90%",
         note: "Bootcamp Case Study · Sample / Training Dataset",
-        alt: "Summary chart of HaloMart H1 2026 net revenue share and HaloShop payment rate KPIs",
+        alt: "HaloShop EDA slide showing 26 of 31 unpaid transactions came from non-cash payments",
         problem:
           "HaloShop's paid transaction rate stood at only 80.4% (127 of 158 orders; 19 Pending and 12 Cancelled), leaving ~IDR 12.6M in unrealized value. Separately, HaloMart needed accurate H1 2026 (Jan–Jun 2026) net revenue figures per pricing tier before launching a 0% installment program in Semester 2.",
         solution:
@@ -303,7 +391,7 @@
           "Mengaudit hambatan pelunasan HaloShop di Excel serta mengukur kontribusi pendapatan bersih HaloMart Semester 1 2026 per segmen harga dengan CTE PostgreSQL.",
         metric: "Temuan: Segmen Premium 71,1% pendapatan (Rp34,45 jt) · Lunas 80,4% → target ≥ 90%",
         note: "Studi Kasus Bootcamp · Dataset Latihan / Sampel",
-        alt: "Grafik ringkasan kontribusi pendapatan bersih HaloMart Semester 1 2026 dan KPI pelunasan HaloShop",
+        alt: "Slide EDA HaloShop menunjukkan 26 dari 31 transaksi tidak lunas berasal dari non-tunai",
         problem:
           "Pada HaloShop, tingkat transaksi lunas baru mencapai 80,4% (127 dari 158; 19 Pending & 12 Batal) dengan potensi tertahan/hilang ±Rp12,6 juta. Di sisi lain, HaloMart membutuhkan perhitungan pendapatan bersih Semester 1 2026 per segmen harga sebelum meluncurkan program cicilan 0% Semester 2.",
         solution:
@@ -318,18 +406,37 @@
     {
       id: "gemini-opal",
       categories: ["automation"],
-      image: "assets/project-gemini-opal.png",
+      image: "assets/project-gemini-opal.jpg",
+      pdfUrl: "assets/docs/Automasi_Rekonsiliasi_Transaksi_Kasir_AI_Gemini_Opal.pdf",
+      /* Kept here for later activation when SHOW_LIVE_DEMO is toggled to true */
       demoUrl: "https://opal.google/app/1ZeSczPjvDJ-MJYoWNVUwGjC_P2FQDjQs",
       tools: ["Gemini Opal (AI Vision OCR)", "Google Sheets", "AppSheet"],
+      gallery: [
+        {
+          src: "assets/project-gemini-opal.jpg",
+          en: { label: "Opal Workflow", caption: "Actual Gemini Opal node workflow connecting Input, AI Vision OCR, and Output layers." },
+          id: { label: "Workflow Opal", caption: "Alur node Gemini Opal aktual menghubungkan Input, AI Vision OCR, dan Output." }
+        },
+        {
+          src: "assets/project-opal-sheets.jpg",
+          en: { label: "Sheets & AppSheet", caption: "11-column structured output appended automatically into Google Sheets & AppSheet." },
+          id: { label: "Sheets & AppSheet", caption: "Output 11 kolom terstruktur tersimpan otomatis ke Google Sheets & AppSheet." }
+        },
+        {
+          src: "assets/project-opal-mobile.jpg",
+          en: { label: "Mobile UI", caption: "Cashier mobile screen displaying instant COCOK (match), adjustment, and TIDAK COCOK alerts." },
+          id: { label: "Tampilan Mobile", caption: "Antarmuka kasir menampilkan status COCOK, penyesuaian tarik tunai, dan peringatan selisih." }
+        }
+      ],
       en: {
-        badge: "Live Demo · Sample Data",
+        badge: "Sample Data",
         period: "Aug 2026",
         title: "AI-Powered Cashier Transaction Reconciliation",
         summary:
           "No-code AI Vision OCR workflow extracting sales receipts and bank transfer proofs into real-time MATCH / MISMATCH checks synced with Google Sheets and AppSheet.",
         metric: "Impact: Error detection reduced from 3 days–2 months to real-time · Zero extra cost",
         note: "Hacktiv8 Maju Bareng AI Final Project · Dummy sheet data shown",
-        alt: "3-layer architecture diagram of Gemini Opal AI cashier reconciliation workflow",
+        alt: "Screenshot of actual Gemini Opal AI cashier reconciliation node workflow",
         problem:
           "Cashiers previously photographed sales receipts and bank transfer proofs into WhatsApp groups for manual one-by-one review by the store manager. Failed, short, or invalid transfers went undetected for 3 days to 2 months, while operational chats were buried under receipt photos.",
         solution:
@@ -341,14 +448,14 @@
         ]
       },
       id: {
-        badge: "Live Demo · Data Sampel",
+        badge: "Data Sampel",
         period: "Agu 2026",
         title: "Automasi Rekonsiliasi Transaksi Kasir Berbasis AI",
         summary:
           "Workflow no-code AI Vision OCR yang membaca foto nota & bukti transfer menjadi status COCOK / TIDAK COCOK instan serta tersinkron ke Google Sheets dan AppSheet.",
         metric: "Dampak: Deteksi selisih 3 hari–2 bulan → real-time · Tanpa biaya lisensi baru",
         note: "Final Project Maju Bareng AI Hacktiv8 · Tampilan data simulasi",
-        alt: "Diagram arsitektur 3 lapis workflow rekonsiliasi kasir Gemini Opal",
+        alt: "Tangkapan layar workflow node Gemini Opal rekonsiliasi transaksi kasir",
         problem:
           "Sebelumnya kasir memfoto nota dan bukti transfer ke grup WhatsApp lalu Kepala Toko memeriksa manual satu per satu. Kesalahan transfer gagal atau kurang nominal baru terdeteksi 3 hari hingga 2 bulan kemudian, sekaligus memenuhi grup WA operasional dengan tumpukan foto.",
         solution:
@@ -363,9 +470,11 @@
     {
       id: "retail-banking",
       categories: ["excel"],
-      image: "assets/project-banking-dashboard.png",
+      image: "assets/project-banking-dashboard.jpg",
+      pdfUrl: "",
       demoUrl: "",
       tools: ["Microsoft Excel", "Pivot Tables", "Slicers", "Data Cleaning"],
+      gallery: [],
       en: {
         badge: "Sample Data",
         period: "2025",
@@ -374,7 +483,7 @@
           "Cleaned 136 retail banking customer records and built an interactive multi-slicer Excel dashboard visualizing balance tiers, loyalty, and top Sharia savings.",
         metric: "Scope: 136 customers · IDR 3.9B total balance · 44.85% Grade A share",
         note: "Independent Portfolio Project · Sample Data",
-        alt: "Retail banking dashboard summary showing 136 customers, IDR 3.9B balance, and 44.85% Grade A share",
+        alt: "Actual interactive Excel Customer Profiling Dashboard with Month, Region, and Grade slicers",
         problem:
           "Raw customer records for 136 retail banking accounts contained inconsistent name casing and phone number formats and lacked structured segmentation across balance tiers, loyalty tenure, or regions.",
         solution:
@@ -392,7 +501,7 @@
           "Membersihkan 136 data nasabah ritel dan merancang dashboard Excel interaktif multi-slicer untuk memetakan tier saldo, loyalitas, dan produk simpanan syariah.",
         metric: "Cakupan: 136 nasabah · Saldo Rp3,9 miliar · 44,85% segmen Grade A",
         note: "Proyek Portofolio Mandiri · Data Sampel",
-        alt: "Ringkasan dashboard perbankan ritel 136 nasabah, saldo Rp3,9 miliar, dan 44,85% Grade A",
+        alt: "Dashboard Excel aktual profil nasabah dengan slicer Bulan, Region, dan Tipe Nasabah",
         problem:
           "136 data nasabah perbankan ritel memiliki ketidakkonsistenan format nama dan nomor telepon serta belum tersegmentasi berdasarkan saldo, masa loyalitas, maupun wilayah.",
         solution:
@@ -407,8 +516,10 @@
       id: "appsheet-ops",
       categories: ["automation"],
       image: "assets/project-appsheet-ops.png",
+      pdfUrl: "",
       demoUrl: "",
       tools: ["AppSheet", "Google Sheets", "Google Apps Script (Webhooks)"],
+      gallery: [],
       en: {
         badge: "Private / Sample Data",
         period: "2024 – 2026",
@@ -449,7 +560,7 @@
   ];
 
   /* ------------------------------------------------------------------------
-     3. State & DOM References
+     4. State & DOM References
      ------------------------------------------------------------------------ */
   let currentLang = "en";
   let currentFilter = "all";
@@ -460,6 +571,8 @@
     if (savedLang === "id" || savedLang === "en") currentLang = savedLang;
   } catch (e) {}
 
+  const skillFilterBar = document.getElementById("skill-filter-bar");
+  const skillsGrid = document.getElementById("skills-grid");
   const projectsGrid = document.getElementById("projects-grid");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const langButtons = document.querySelectorAll(".lang-btn");
@@ -477,15 +590,20 @@
   const modalPeriod = document.getElementById("modal-period");
   const modalTitle = document.getElementById("modal-title");
   const modalImg = document.getElementById("modal-img");
+  const modalCaptionBar = document.getElementById("modal-caption-bar");
+  const modalCaption = document.getElementById("modal-caption");
+  const modalCounter = document.getElementById("modal-counter");
+  const modalGallery = document.getElementById("modal-gallery");
   const modalProblem = document.getElementById("modal-problem");
   const modalSolution = document.getElementById("modal-solution");
   const modalImpact = document.getElementById("modal-impact");
   const modalTech = document.getElementById("modal-tech");
   const modalNote = document.getElementById("modal-note");
+  const modalPdfLink = document.getElementById("modal-pdf-link");
   const modalDemoLink = document.getElementById("modal-demo-link");
 
   /* ------------------------------------------------------------------------
-     4. Avatar Fallback Handler (Graceful if assets/profile.jpg not added yet)
+     5. Avatar Fallback Handler
      ------------------------------------------------------------------------ */
   const avatarFrame = document.getElementById("avatar-frame");
   const avatarImg = document.getElementById("avatar-img");
@@ -499,7 +617,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Theme Switcher (Light / Dark, Default Light)
+     6. Theme Switcher (Light / Dark, Default Light)
      ------------------------------------------------------------------------ */
   function syncThemeMeta(theme) {
     if (metaThemeColor) {
@@ -528,7 +646,154 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Render Projects (Safe DOM Creation — No Untrusted HTML Injection)
+     7. SVG Helper (Trusted Static Icons Only)
+     ------------------------------------------------------------------------ */
+  function makeSvg(pathMarkup, size, strokeWidth) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", String(size || 20));
+    svg.setAttribute("height", String(size || 20));
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", String(strokeWidth || 2));
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = pathMarkup;
+    return svg;
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Render Core Skills (Filter Tabs + Top-Accent Expandable Cards)
+     ------------------------------------------------------------------------ */
+  function renderSkills() {
+    if (!skillFilterBar || !skillsGrid) return;
+    const t = i18n[currentLang];
+
+    // Filter tabs
+    skillFilterBar.textContent = "";
+    const allTab = document.createElement("button");
+    allTab.type = "button";
+    allTab.className = "skill-tab" + (currentSkillFilter === "all" ? " active" : "");
+    allTab.setAttribute("role", "tab");
+    allTab.setAttribute("aria-selected", String(currentSkillFilter === "all"));
+    allTab.appendChild(makeSvg('<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect>', 15, 2));
+    const allText = document.createElement("span");
+    allText.textContent = t.skills_all;
+    allTab.appendChild(allText);
+    const allCount = document.createElement("span");
+    allCount.className = "skill-tab-count";
+    allCount.textContent = String(skillCategories.length);
+    allTab.appendChild(allCount);
+    allTab.addEventListener("click", function () {
+      currentSkillFilter = "all";
+      renderSkills();
+    });
+    skillFilterBar.appendChild(allTab);
+
+    skillCategories.forEach(function (cat) {
+      const label = currentLang === "id" ? cat.idLabel.title : cat.en.title;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const active = currentSkillFilter === cat.id;
+      btn.className = "skill-tab" + (active ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(active));
+      btn.appendChild(makeSvg(cat.iconPath, 15, 2));
+      const span = document.createElement("span");
+      span.textContent = label;
+      btn.appendChild(span);
+      const count = document.createElement("span");
+      count.className = "skill-tab-count";
+      count.textContent = String(cat.items.length);
+      btn.appendChild(count);
+      btn.addEventListener("click", function () {
+        currentSkillFilter = cat.id;
+        renderSkills();
+      });
+      skillFilterBar.appendChild(btn);
+    });
+
+    // Cards
+    skillsGrid.textContent = "";
+    const visibleCats = skillCategories.filter(function (c) {
+      return currentSkillFilter === "all" || c.id === currentSkillFilter;
+    });
+
+    visibleCats.forEach(function (cat) {
+      const card = document.createElement("article");
+      card.className = "card skill-card";
+      card.setAttribute("data-accent", cat.accent);
+
+      const head = document.createElement("div");
+      head.className = "skill-card-head";
+
+      const iconBox = document.createElement("div");
+      iconBox.className = "skill-icon-box";
+      iconBox.appendChild(makeSvg(cat.iconPath, 22, 2));
+
+      const headMeta = document.createElement("div");
+      const kicker = document.createElement("span");
+      kicker.className = "skill-kicker";
+      kicker.textContent = t.skills_discipline;
+      const title = document.createElement("h3");
+      title.className = "skill-title";
+      title.textContent = currentLang === "id" ? cat.idLabel.title : cat.en.title;
+      headMeta.appendChild(kicker);
+      headMeta.appendChild(title);
+
+      head.appendChild(iconBox);
+      head.appendChild(headMeta);
+      card.appendChild(head);
+
+      // Show all when single-category filtered or explicitly expanded
+      const isExpanded = currentSkillFilter !== "all" || Boolean(expandedSkillCards[cat.id]);
+      const itemsToShow = isExpanded ? cat.items : cat.items.slice(0, DEFAULT_VISIBLE_SKILLS);
+
+      const list = document.createElement("ul");
+      list.className = "skill-list";
+      itemsToShow.forEach(function (item) {
+        const li = document.createElement("li");
+        li.className = "skill-item";
+        const bullet = document.createElement("span");
+        bullet.className = "skill-bullet";
+        bullet.appendChild(makeSvg('<polyline points="20 6 9 17 4 12"></polyline>', 13, 2.5));
+        const text = document.createElement("span");
+        text.textContent = currentLang === "id" ? item.id : item.en;
+        li.appendChild(bullet);
+        li.appendChild(text);
+        list.appendChild(li);
+      });
+      card.appendChild(list);
+
+      if (currentSkillFilter === "all" && cat.items.length > DEFAULT_VISIBLE_SKILLS) {
+        const remaining = cat.items.length - DEFAULT_VISIBLE_SKILLS;
+        const wrap = document.createElement("div");
+        wrap.className = "skill-expand-wrap";
+        const expBtn = document.createElement("button");
+        expBtn.type = "button";
+        expBtn.className = "skill-expand-btn";
+        expBtn.setAttribute("aria-expanded", String(isExpanded));
+        const lbl = document.createElement("span");
+        lbl.textContent = isExpanded
+          ? t.skills_show_less
+          : t.skills_read_more + " (+" + remaining + ")";
+        expBtn.appendChild(lbl);
+        expBtn.appendChild(makeSvg('<polyline points="6 9 12 15 18 9"></polyline>', 14, 2.4));
+        expBtn.addEventListener("click", function () {
+          expandedSkillCards[cat.id] = !isExpanded;
+          renderSkills();
+        });
+        wrap.appendChild(expBtn);
+        card.appendChild(wrap);
+      }
+
+      skillsGrid.appendChild(card);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Render Projects (Safe DOM Creation)
      ------------------------------------------------------------------------ */
   function renderProjects() {
     if (!projectsGrid) return;
@@ -604,7 +869,17 @@
       });
       footer.appendChild(detailBtn);
 
-      if (project.demoUrl) {
+      if (project.pdfUrl) {
+        const pdfLink = document.createElement("a");
+        pdfLink.href = project.pdfUrl;
+        pdfLink.target = "_blank";
+        pdfLink.rel = "noopener noreferrer";
+        pdfLink.className = "btn btn-secondary btn-sm";
+        pdfLink.textContent = t.btn_view_pdf;
+        footer.appendChild(pdfLink);
+      }
+
+      if (SHOW_LIVE_DEMO && project.demoUrl) {
         const demoLink = document.createElement("a");
         demoLink.href = project.demoUrl;
         demoLink.target = "_blank";
@@ -628,7 +903,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Language Switcher (EN / ID, Default EN)
+     10. Language Switcher (EN / ID, Default EN)
      ------------------------------------------------------------------------ */
   function applyLanguage(lang) {
     currentLang = lang === "id" ? "id" : "en";
@@ -654,6 +929,7 @@
       localStorage.setItem("portfolio_lang", currentLang);
     } catch (e) {}
 
+    renderSkills();
     renderProjects();
   }
 
@@ -667,7 +943,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. Project Category Filter
+     11. Project Category Filter
      ------------------------------------------------------------------------ */
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -682,8 +958,22 @@
   });
 
   /* ------------------------------------------------------------------------
-     9. Accessible Case Study Modal
+     12. Accessible Case Study Modal + Evidence Gallery
      ------------------------------------------------------------------------ */
+  function setModalGalleryImage(gallery, idx) {
+    const item = gallery[idx];
+    if (!item) return;
+    const text = item[currentLang] || item.en;
+    modalImg.src = item.src;
+    modalImg.alt = text.caption;
+    modalCaption.textContent = text.caption;
+    modalCounter.textContent = (idx + 1) + " / " + gallery.length;
+    modalGallery.querySelectorAll(".gallery-tab").forEach(function (btn, bIdx) {
+      btn.classList.toggle("active", bIdx === idx);
+      btn.setAttribute("aria-pressed", String(bIdx === idx));
+    });
+  }
+
   function openModal(project, triggerEl) {
     if (!modalBackdrop) return;
     lastFocusedEl = triggerEl || document.activeElement;
@@ -692,11 +982,33 @@
     modalBadge.textContent = content.badge;
     modalPeriod.textContent = content.period;
     modalTitle.textContent = content.title;
-    modalImg.src = project.image;
-    modalImg.alt = content.alt;
     modalProblem.textContent = content.problem;
     modalSolution.textContent = content.solution;
     modalNote.textContent = content.note;
+
+    modalGallery.textContent = "";
+    if (project.gallery && project.gallery.length > 1) {
+      modalCaptionBar.hidden = false;
+      modalGallery.hidden = false;
+      project.gallery.forEach(function (gItem, idx) {
+        const gText = gItem[currentLang] || gItem.en;
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "gallery-tab" + (idx === 0 ? " active" : "");
+        tab.textContent = gText.label;
+        tab.setAttribute("aria-pressed", String(idx === 0));
+        tab.addEventListener("click", function () {
+          setModalGalleryImage(project.gallery, idx);
+        });
+        modalGallery.appendChild(tab);
+      });
+      setModalGalleryImage(project.gallery, 0);
+    } else {
+      modalCaptionBar.hidden = true;
+      modalGallery.hidden = true;
+      modalImg.src = project.image;
+      modalImg.alt = content.alt;
+    }
 
     modalImpact.textContent = "";
     content.impact.forEach(function (item) {
@@ -713,10 +1025,19 @@
       modalTech.appendChild(tag);
     });
 
-    if (project.demoUrl) {
+    if (project.pdfUrl) {
+      modalPdfLink.href = project.pdfUrl;
+      modalPdfLink.hidden = false;
+    } else {
+      modalPdfLink.href = "#";
+      modalPdfLink.hidden = true;
+    }
+
+    if (SHOW_LIVE_DEMO && project.demoUrl) {
       modalDemoLink.href = project.demoUrl;
       modalDemoLink.hidden = false;
     } else {
+      modalDemoLink.href = "#";
       modalDemoLink.hidden = true;
     }
 
@@ -754,7 +1075,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     10. Mobile Navigation Drawer
+     13. Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
   function toggleMobileMenu(forceState) {
     if (!menuToggle || !mobileNav) return;
@@ -777,7 +1098,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     11. Active Scroll Spy for Sticky Header Links
+     14. Active Scroll Spy for Sticky Header Links
      ------------------------------------------------------------------------ */
   const sectionIds = ["about", "education", "experience", "skills", "projects", "certifications", "contact"];
   const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
@@ -804,7 +1125,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     12. Copy Email + Toast Notification
+     15. Copy Email + Toast Notification
      ------------------------------------------------------------------------ */
   let toastTimer = null;
   function showToast(msg) {
@@ -849,7 +1170,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     13. Initialize
+     16. Initialize
      ------------------------------------------------------------------------ */
   applyLanguage(currentLang);
 })();
