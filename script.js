@@ -262,17 +262,17 @@
       en: { title: "Data & Analytics" },
       idLabel: { title: "Data & Analitik" },
       items: [
-        { en: "Microsoft Excel", id: "Microsoft Excel" },
-        { en: "XLOOKUP / INDEX-MATCH", id: "XLOOKUP / INDEX-MATCH" },
-        { en: "Pivot Tables & Slicers", id: "Pivot Table & Slicers" },
-        { en: "SQL (PostgreSQL)", id: "SQL (PostgreSQL)" },
-        { en: "CTE & Subqueries", id: "CTE & Subqueries" },
-        { en: "Google Sheets", id: "Google Sheets" },
-        { en: "Data Cleaning & QA", id: "Data Cleaning & QA" },
-        { en: "Exploratory Data Analysis (EDA)", id: "Exploratory Data Analysis (EDA)" },
-        { en: "Descriptive Statistics", id: "Statistik Deskriptif" },
-        { en: "RCA (5 Whys & Issue Tree)", id: "RCA (5 Whys & Issue Tree)" },
-        { en: "Relational Schema (1-to-Many)", id: "Skema Relasional (1-to-Many)" }
+        { en: "Microsoft Excel", id: "Microsoft Excel", icon: "excel" },
+        { en: "XLOOKUP / INDEX-MATCH", id: "XLOOKUP / INDEX-MATCH", icon: "formula" },
+        { en: "Pivot Tables & Slicers", id: "Pivot Table & Slicers", icon: "pivot" },
+        { en: "SQL (PostgreSQL)", id: "SQL (PostgreSQL)", icon: "postgresql" },
+        { en: "CTE & Subqueries", id: "CTE & Subqueries", icon: "cte" },
+        { en: "Google Sheets", id: "Google Sheets", icon: "sheets" },
+        { en: "Data Cleaning & QA", id: "Data Cleaning & QA", icon: "cleaning" },
+        { en: "Exploratory Data Analysis (EDA)", id: "Exploratory Data Analysis (EDA)", icon: "eda" },
+        { en: "Descriptive Statistics", id: "Statistik Deskriptif", icon: "stats" },
+        { en: "RCA (5 Whys & Issue Tree)", id: "RCA (5 Whys & Issue Tree)", icon: "rca" },
+        { en: "Relational Schema (1-to-Many)", id: "Skema Relasional (1-to-Many)", icon: "schema" }
       ]
     },
     {
@@ -282,12 +282,12 @@
       en: { title: "AI & Automation" },
       idLabel: { title: "AI & Otomasi" },
       items: [
-        { en: "Gemini Opal (AI Vision OCR)", id: "Gemini Opal (AI Vision OCR)" },
-        { en: "Google Apps Script", id: "Google Apps Script" },
-        { en: "Webhooks & UUID Keys", id: "Webhooks & UUID Keys" },
-        { en: "AppSheet", id: "AppSheet" },
-        { en: "No-Code / Low-Code Workflows", id: "Workflow No-Code / Low-Code" },
-        { en: "Automated Reconciliation", id: "Rekonsiliasi Otomatis" }
+        { en: "Gemini Opal (AI Vision OCR)", id: "Gemini Opal (AI Vision OCR)", icon: "gemini" },
+        { en: "Google Apps Script", id: "Google Apps Script", icon: "apps-script" },
+        { en: "Webhooks & UUID Keys", id: "Webhooks & UUID Keys", icon: "webhook" },
+        { en: "AppSheet", id: "AppSheet", icon: "appsheet" },
+        { en: "No-Code / Low-Code Workflows", id: "Workflow No-Code / Low-Code", icon: "workflow" },
+        { en: "Automated Reconciliation", id: "Rekonsiliasi Otomatis", icon: "reconcile" }
       ]
     },
     {
@@ -297,11 +297,11 @@
       en: { title: "Tools & Platforms" },
       idLabel: { title: "Tools & Platform" },
       items: [
-        { en: "DBeaver", id: "DBeaver" },
-        { en: "ERP Systems", id: "Sistem ERP" },
-        { en: "Google Workspace", id: "Google Workspace" },
-        { en: "Excalidraw", id: "Excalidraw" },
-        { en: "GitHub", id: "GitHub" }
+        { en: "DBeaver", id: "DBeaver", icon: "dbeaver" },
+        { en: "ERP Systems", id: "Sistem ERP", icon: "erp" },
+        { en: "Google Workspace", id: "Google Workspace", icon: "workspace" },
+        { en: "Excalidraw", id: "Excalidraw", icon: "excalidraw" },
+        { en: "GitHub", id: "GitHub", icon: "github" }
       ]
     },
     {
@@ -311,13 +311,13 @@
       en: { title: "Soft Skills & Languages" },
       idLabel: { title: "Soft Skills & Bahasa" },
       items: [
-        { en: "Structured Problem Solving", id: "Problem Solving Terstruktur" },
-        { en: "Critical Thinking", id: "Berpikir Kritis" },
-        { en: "Attention to Detail", id: "Ketelitian Tinggi" },
-        { en: "Stakeholder Communication", id: "Komunikasi Stakeholder" },
-        { en: "Cross-Functional Collaboration", id: "Kolaborasi Lintas Tim" },
-        { en: "Bahasa Indonesia (Native)", id: "Bahasa Indonesia (Native)" },
-        { en: "English (Working / Technical)", id: "Bahasa Inggris (Kerja / Teknis)" }
+        { en: "Structured Problem Solving", id: "Problem Solving Terstruktur", icon: "problem-solving" },
+        { en: "Critical Thinking", id: "Berpikir Kritis", icon: "critical-thinking" },
+        { en: "Attention to Detail", id: "Ketelitian Tinggi", icon: "detail" },
+        { en: "Stakeholder Communication", id: "Komunikasi Stakeholder", icon: "communication" },
+        { en: "Cross-Functional Collaboration", id: "Kolaborasi Lintas Tim", icon: "collaboration" },
+        { en: "Bahasa Indonesia (Native)", id: "Bahasa Indonesia (Native)", icon: "flag-id" },
+        { en: "English (Working / Technical)", id: "Bahasa Inggris (Kerja / Teknis)", icon: "english" }
       ]
     }
   ];
@@ -664,6 +664,168 @@
   }
 
   /* ------------------------------------------------------------------------
+     7b. Skill Row Icons & Brand Marks (All 29 Items, Zero 404 Errors)
+     ------------------------------------------------------------------------ */
+  const OPTIONAL_LOGO_FILES = {
+    // Jika nanti menaruh file logo resmi di folder assets/icons/, hapus tanda "//":
+    // excel: { src: "assets/icons/excel.svg", lightBg: false },
+    // postgresql: { src: "assets/icons/postgresql.svg", lightBg: false },
+    // sheets: { src: "assets/icons/google-sheets.svg", lightBg: false },
+    // gemini: { src: "assets/icons/gemini.svg", lightBg: false },
+    // "apps-script": { src: "assets/icons/apps-script.svg", lightBg: false },
+    // appsheet: { src: "assets/icons/appsheet.svg", lightBg: false },
+    // dbeaver: { src: "assets/icons/dbeaver.svg", lightBg: true },
+    // workspace: { src: "assets/icons/google-workspace.svg", lightBg: true },
+    // excalidraw: { src: "assets/icons/excalidraw.svg", lightBg: true },
+    // github: { src: "assets/icons/github.svg", lightBg: true }
+  };
+
+  const SKILL_ICONS = {
+    // --- Data & Analytics (11) ---
+    excel: {
+      brand: true,
+      svg: '<rect x="8" y="3" width="13" height="18" rx="2" fill="#21A366" stroke="none"></rect><path d="M8 9h13M8 15h13M14.5 3v18" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.2"></path><rect x="2.5" y="6" width="11.5" height="12" rx="2" fill="#107C41" stroke="none"></rect><path d="M6.1 9.4l4.3 5.2M10.4 9.4l-4.3 5.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>'
+    },
+    formula: {
+      svg: '<text x="12" y="12.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-style="italic" font-weight="800" fill="currentColor" stroke="none">fx</text>'
+    },
+    pivot: {
+      svg: '<rect x="3" y="3" width="18" height="18" rx="2.5"></rect><path d="M3 9h18M9 21V9"></path><path d="M13 15h5M16 12.8l2.2 2.2-2.2 2.2"></path>'
+    },
+    postgresql: {
+      brand: true,
+      svg: '<ellipse cx="12" cy="6" rx="7.5" ry="3" fill="#336791" stroke="none"></ellipse><path d="M4.5 6v12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" fill="#336791" stroke="none"></path><ellipse cx="12" cy="6" rx="7.5" ry="3" fill="none" stroke="#93C5FD" stroke-width="1.35"></ellipse><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3" fill="none" stroke="#DBEAFE" stroke-width="1.35" stroke-opacity="0.85"></path><path d="M4.5 6v12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" fill="none" stroke="#93C5FD" stroke-width="1.35"></path>'
+    },
+    cte: {
+      svg: '<rect x="3" y="4" width="18" height="5" rx="1.4"></rect><path d="M7 9v7h3"></path><rect x="10" y="13" width="11" height="6" rx="1.4"></rect>'
+    },
+    sheets: {
+      brand: true,
+      svg: '<path d="M6 2.5h8.2L19.5 7.8V20a1.8 1.8 0 0 1-1.8 1.8H6A1.8 1.8 0 0 1 4.2 20V4.3A1.8 1.8 0 0 1 6 2.5Z" fill="#0F9D58" stroke="none"></path><path d="M14.2 2.5v5.3h5.3Z" fill="#87CEAC" stroke="none"></path><rect x="7.4" y="11" width="9.2" height="7" rx="0.8" fill="none" stroke="#FFFFFF" stroke-width="1.45"></rect><path d="M7.4 14.5h9.2M12 11v7" stroke="#FFFFFF" stroke-width="1.35"></path>'
+    },
+    cleaning: {
+      svg: '<path d="M3 5h18l-7 7.8v5.2l-4 2v-7.2L3 5Z"></path>'
+    },
+    eda: {
+      svg: '<circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M8.2 13v-2M11 13V8.8M13.8 13v-3.2"></path>'
+    },
+    stats: {
+      svg: '<path d="M3 19h18"></path><path d="M3.5 17.5c3.5 0 4.5-11 8.5-11s5 11 8.5 11"></path>'
+    },
+    rca: {
+      svg: '<rect x="9.5" y="3" width="5" height="4.5" rx="1"></rect><rect x="3" y="16.5" width="5" height="4.5" rx="1"></rect><rect x="16" y="16.5" width="5" height="4.5" rx="1"></rect><path d="M12 7.5v4.5M5.5 16.5V12h13v4.5"></path>'
+    },
+    schema: {
+      svg: '<circle cx="5.5" cy="12" r="2.6"></circle><circle cx="18.5" cy="6.5" r="2.4"></circle><circle cx="18.5" cy="17.5" r="2.4"></circle><path d="M8.1 11.1L16.1 7.4M8.1 12.9l8 3.7"></path>'
+    },
+
+    // --- AI & Automation (6) ---
+    gemini: {
+      brand: true,
+      svg: '<defs><linearGradient id="sk-gemini-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285F4"></stop><stop offset="55%" stop-color="#9B72CB"></stop><stop offset="100%" stop-color="#38BDF8"></stop></linearGradient></defs><path d="M12 2.2c.9 5.2 4.6 8.9 9.8 9.8-5.2.9-8.9 4.6-9.8 9.8-.9-5.2-4.6-8.9-9.8-9.8 5.2-.9 8.9-4.6 9.8-9.8Z" fill="url(#sk-gemini-grad)" stroke="none"></path>'
+    },
+    "apps-script": {
+      brand: true,
+      svg: '<rect x="2.5" y="4" width="19" height="16" rx="4" fill="#4285F4" stroke="none"></rect><path d="M9.2 8.7L5.8 12l3.4 3.3M14.8 8.7l3.4 3.3-3.4 3.3M13.1 7.8l-2.2 8.4" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>'
+    },
+    webhook: {
+      svg: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>'
+    },
+    appsheet: {
+      brand: true,
+      svg: '<rect x="3" y="3" width="18" height="18" rx="4.5" fill="#1A73E8" stroke="none"></rect><rect x="6.5" y="6.5" width="4.6" height="4.6" rx="1.1" fill="#FFFFFF" stroke="none"></rect><rect x="12.9" y="6.5" width="4.6" height="4.6" rx="1.1" fill="#BFDBFE" stroke="none"></rect><rect x="6.5" y="12.9" width="4.6" height="4.6" rx="1.1" fill="#BFDBFE" stroke="none"></rect><rect x="12.9" y="12.9" width="4.6" height="4.6" rx="1.1" fill="#FFFFFF" stroke="none"></rect>'
+    },
+    workflow: {
+      svg: '<rect x="3" y="4" width="6.5" height="5.5" rx="1.4"></rect><rect x="14.5" y="14.5" width="6.5" height="5.5" rx="1.4"></rect><path d="M9.5 6.8H14a2 2 0 0 1 2 2v5.7"></path><path d="m14 12.6 2 2 2-2"></path>'
+    },
+    reconcile: {
+      svg: '<path d="M21 12a9 9 0 0 0-15.4-6.4L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 15.4 6.4L21 16"></path><path d="M16 16h5v5"></path><path d="m9.2 12.2 1.9 1.9 3.7-3.9"></path>'
+    },
+
+    // --- Tools & Platforms (5) ---
+    dbeaver: {
+      brand: true,
+      svg: '<rect x="2.5" y="3.5" width="19" height="17" rx="3.2" fill="#8C5A3C" stroke="none"></rect><path d="M6.8 9l3.3 3-3.3 3M12 15h5" stroke="#FEF3C7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>'
+    },
+    erp: {
+      svg: '<rect x="3" y="3" width="6.5" height="6.5" rx="1.4"></rect><rect x="14.5" y="3" width="6.5" height="6.5" rx="1.4"></rect><rect x="8.75" y="14.5" width="6.5" height="6.5" rx="1.4"></rect><path d="M6.25 9.5v2.5h11.5V9.5M12 12v2.5"></path>'
+    },
+    workspace: {
+      brand: true,
+      svg: '<rect x="4" y="4" width="7" height="7" rx="2.2" fill="#4285F4" stroke="none"></rect><rect x="13" y="4" width="7" height="7" rx="2.2" fill="#EA4335" stroke="none"></rect><rect x="4" y="13" width="7" height="7" rx="2.2" fill="#FBBC05" stroke="none"></rect><rect x="13" y="13" width="7" height="7" rx="2.2" fill="#34A853" stroke="none"></rect>'
+    },
+    excalidraw: {
+      brand: true,
+      svg: '<rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#6965DB" stroke="none"></rect><path d="M15.4 6.6a1.9 1.9 0 0 1 2.7 2.7l-7.7 7.7-3.4.9.9-3.4Z" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path><path d="M13.8 8.2l2.6 2.6" stroke="#FFFFFF" stroke-width="1.6"></path>'
+    },
+    github: {
+      brand: true,
+      svg: '<path fill="currentColor" stroke="none" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>'
+    },
+
+    // --- Soft Skills & Languages (7) ---
+    "problem-solving": {
+      svg: '<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>'
+    },
+    "critical-thinking": {
+      svg: '<path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-3.9 10.6c.6.6.9 1.3.9 2.1V16h6v-.3c0-.8.3-1.5.9-2.1A6 6 0 0 0 12 3Z"></path>'
+    },
+    detail: {
+      svg: '<circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M8.2 11.2l1.8 1.8 3.6-3.8"></path>'
+    },
+    communication: {
+      svg: '<path d="M21 12a8 8 0 0 1-8 8c-1.4 0-2.7-.3-3.9-1L3 20.5l1.6-4.7A7.9 7.9 0 0 1 4 12a8 8 0 0 1 17 0Z"></path><path d="M8.5 11h7M8.5 14h4.5"></path>'
+    },
+    collaboration: {
+      svg: '<path d="M16 20v-1.8a3.8 3.8 0 0 0-3.8-3.8H6.8A3.8 3.8 0 0 0 3 18.2V20"></path><circle cx="9.5" cy="7.5" r="3.4"></circle><path d="M21 20v-1.8a3.6 3.6 0 0 0-2.7-3.5M15.8 4.2a3.4 3.4 0 0 1 0 6.6"></path>'
+    },
+    "flag-id": {
+      brand: true,
+      svg: '<defs><clipPath id="sk-id-flag-clip"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect></clipPath></defs><g clip-path="url(#sk-id-flag-clip)"><rect x="2.5" y="5" width="19" height="7" fill="#CE1126" stroke="none"></rect><rect x="2.5" y="12" width="19" height="7" fill="#FFFFFF" stroke="none"></rect></g><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1"></rect>'
+    },
+    english: {
+      svg: '<circle cx="12" cy="12" r="9"></circle><path d="M3.2 12h17.6"></path><ellipse cx="12" cy="12" rx="3.8" ry="9"></ellipse>'
+    }
+  };
+
+  function makeSkillBullet(iconKey) {
+    const bullet = document.createElement("span");
+    bullet.className = "skill-bullet";
+    bullet.setAttribute("aria-hidden", "true");
+
+    const spec = SKILL_ICONS[iconKey];
+    const renderFallback = function () {
+      if (spec) {
+        if (spec.brand) bullet.classList.add("is-brand");
+        bullet.appendChild(makeSvg(spec.svg, 20, 1.9));
+      } else {
+        bullet.appendChild(makeSvg('<polyline points="20 6 9 17 4 12"></polyline>', 13, 2.5));
+      }
+    };
+
+    const customLogo = OPTIONAL_LOGO_FILES[iconKey];
+    if (customLogo && customLogo.src) {
+      bullet.classList.add("is-brand");
+      if (customLogo.lightBg) bullet.classList.add("is-logo-light");
+      const img = document.createElement("img");
+      img.src = customLogo.src;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", function () {
+        bullet.classList.remove("is-brand", "is-logo-light");
+        bullet.textContent = "";
+        renderFallback();
+      });
+      bullet.appendChild(img);
+    } else {
+      renderFallback();
+    }
+
+    return bullet;
+  }
+
+  /* ------------------------------------------------------------------------
      8. Render Core Skills (Filter Tabs + Top-Accent Expandable Cards)
      ------------------------------------------------------------------------ */
   function renderSkills() {
@@ -755,9 +917,7 @@
       itemsToShow.forEach(function (item) {
         const li = document.createElement("li");
         li.className = "skill-item";
-        const bullet = document.createElement("span");
-        bullet.className = "skill-bullet";
-        bullet.appendChild(makeSvg('<polyline points="20 6 9 17 4 12"></polyline>', 13, 2.5));
+        const bullet = makeSkillBullet(item.icon);
         const text = document.createElement("span");
         text.textContent = currentLang === "id" ? item.id : item.en;
         li.appendChild(bullet);
